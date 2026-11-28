@@ -301,7 +301,14 @@ export const App: React.FC = () => {
         .maybeSingle();
 
       if (stData) {
-        await setCachedData(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO, stData);
+        const cachedSt = await getCachedData<any>(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO);
+        const mergedSt = {
+          ...cachedSt,
+          ...stData,
+          logo_secondario_url: stData.logo_secondario_url ?? cachedSt?.logo_secondario_url ?? (typeof localStorage !== 'undefined' ? localStorage.getItem('cantierhub_logo_secondario_url') : null),
+          spazio_dopo_logo_secondario_mm: stData.spazio_dopo_logo_secondario_mm ?? cachedSt?.spazio_dopo_logo_secondario_mm ?? (typeof localStorage !== 'undefined' && localStorage.getItem('cantierhub_spazio_dopo_logo_secondario_mm') ? Number(localStorage.getItem('cantierhub_spazio_dopo_logo_secondario_mm')) : null),
+        };
+        await setCachedData(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO, mergedSt);
       }
 
       // Calcolo metriche

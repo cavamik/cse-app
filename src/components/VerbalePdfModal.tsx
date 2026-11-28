@@ -48,7 +48,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
   const measureContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const applySettings = (data: ImpostazioniStudioCache) => {
+    const applySettings = (data: Partial<ImpostazioniStudioCache>) => {
       if (data.logo_url) setLogoStudio(data.logo_url);
       if (data.timbro_url) setTimbroFirma(data.timbro_url);
       if (data.margin_top_mm !== null && data.margin_top_mm !== undefined) setMarginTopMm(Number(data.margin_top_mm));
@@ -58,12 +58,25 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
       if (data.timbro_height_cm !== null && data.timbro_height_cm !== undefined) setTimbroHeightCm(Number(data.timbro_height_cm));
       if (data.timbro_margin_mm !== null && data.timbro_margin_mm !== undefined) setTimbroMarginMm(Number(data.timbro_margin_mm));
       if (data.spazio_dopo_logo_mm !== null && data.spazio_dopo_logo_mm !== undefined) setSpazioDopoLogoMm(Number(data.spazio_dopo_logo_mm));
-      if (data.logo_secondario_url) setLogoSecondarioUrl(data.logo_secondario_url);
-      if (data.spazio_dopo_logo_secondario_mm !== null && data.spazio_dopo_logo_secondario_mm !== undefined) setSpazioDopoLogoSecondarioMm(Number(data.spazio_dopo_logo_secondario_mm));
+      
+      const secLogo = data.logo_secondario_url || (typeof localStorage !== 'undefined' ? localStorage.getItem('cantierhub_logo_secondario_url') : null);
+      if (secLogo) setLogoSecondarioUrl(secLogo);
+
+      const secSpazio = data.spazio_dopo_logo_secondario_mm !== null && data.spazio_dopo_logo_secondario_mm !== undefined
+        ? Number(data.spazio_dopo_logo_secondario_mm)
+        : (typeof localStorage !== 'undefined' && localStorage.getItem('cantierhub_spazio_dopo_logo_secondario_mm') ? Number(localStorage.getItem('cantierhub_spazio_dopo_logo_secondario_mm')) : null);
+      if (secSpazio !== null) setSpazioDopoLogoSecondarioMm(secSpazio);
     };
 
     const fetchStudioSettings = async () => {
       try {
+        const cached = await getCachedData<ImpostazioniStudioCache>(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO);
+        if (cached) {
+          applySettings(cached);
+        } else {
+          applySettings({});
+        }
+
         if (typeof navigator !== 'undefined' && navigator.onLine) {
           const { data, error } = await supabase
             .from('impostazioni_studio')
@@ -72,16 +85,16 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
             .maybeSingle();
 
           if (!error && data) {
-            applySettings(data);
-            await setCachedData(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO, data);
+            const merged: ImpostazioniStudioCache = {
+              ...cached,
+              ...data,
+              logo_secondario_url: data.logo_secondario_url ?? cached?.logo_secondario_url ?? (typeof localStorage !== 'undefined' ? localStorage.getItem('cantierhub_logo_secondario_url') : null),
+              spazio_dopo_logo_secondario_mm: data.spazio_dopo_logo_secondario_mm ?? cached?.spazio_dopo_logo_secondario_mm ?? (typeof localStorage !== 'undefined' && localStorage.getItem('cantierhub_spazio_dopo_logo_secondario_mm') ? Number(localStorage.getItem('cantierhub_spazio_dopo_logo_secondario_mm')) : null),
+            };
+            applySettings(merged);
+            await setCachedData(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO, merged);
             return;
           }
-        }
-
-        // Fallback offline su IndexedDB
-        const cached = await getCachedData<ImpostazioniStudioCache>(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO);
-        if (cached) {
-          applySettings(cached);
         }
       } catch (err) {
         console.warn('Recupero impostazioni da cache offline:', err);
@@ -136,9 +149,35 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
   };
 
   const updateSettingInDb = async (field: string, value: any) => {
-    await supabase
-      .from('impostazioni_studio')
-      .upsert({ id: 'principale', [field]: value, updated_at: new Date().toISOString() });
+    // 1. Salva subito in localStorage per persistenza garantita immediata
+    if (typeof localStorage !== 'undefined') {
+      if (value === null || value === undefined) {
+        localStorage.removeItem(`cantierhub_${field}`);
+      } else {
+        localStorage.setItem(`cantierhub_${field}`, String(value));
+      }
+    }
+
+    // 2. Aggiorna sempre la cache IndexedDB locale
+    try {
+      const cached = (await getCachedData<ImpostazioniStudioCache>(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO)) || { id: 'principale' };
+      const updated = { ...cached, [field]: value, updated_at: new Date().toISOString() };
+      await setCachedData(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO, updated);
+    } catch (cacheErr) {
+      console.warn('Errore salvataggio IndexedDB:', cacheErr);
+    }
+
+    // 3. Salva su Supabase (se il campo esiste nel DB remoto, viene sincronizzato)
+    try {
+      const { error } = await supabase
+        .from('impostazioni_studio')
+        .upsert({ id: 'principale', [field]: value, updated_at: new Date().toISOString() });
+      if (error) {
+        console.warn(`Avviso salvataggio Supabase per ${field}:`, error.message);
+      }
+    } catch (err) {
+      console.warn(`Errore rete salvataggio Supabase per ${field}:`, err);
+    }
   };
 
   // Upload Logo Principale (Pagina 1)
@@ -176,6 +215,9 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
 
   const handleRemoveLogo = async () => {
     setLogoStudio(null);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem('cantierhub_logo_url');
+    }
     await updateSettingInDb('logo_url', null);
   };
 
@@ -220,6 +262,9 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
 
   const handleRemoveLogoSecondario = async () => {
     setLogoSecondarioUrl(null);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem('cantierhub_logo_secondario_url');
+    }
     await updateSettingInDb('logo_secondario_url', null);
   };
 
@@ -894,14 +939,23 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
             margin: 0 !important;
           }
 
-          /* In stampa ogni foglio è un blocco A4 esatto da 210mm x 297mm */
+          /* Il contenitore dei fogli in stampa azzera qualsiasi padding o margine */
+          .print-sheets-container {
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: auto !important;
+            background: transparent !important;
+          }
+
+          /* In stampa ogni foglio è un blocco A4 esatto da 210mm x 296.5mm */
           .sheet-scaler-wrapper {
             position: relative !important;
             display: block !important;
             width: 210mm !important;
-            height: 297mm !important;
-            max-height: 297mm !important;
-            min-height: 297mm !important;
+            height: 296.5mm !important;
+            max-height: 296.5mm !important;
             margin: 0 !important;
             padding: 0 !important;
             box-sizing: border-box !important;
@@ -923,11 +977,11 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
             position: relative !important;
             display: block !important;
             width: 210mm !important;
-            height: 297mm !important;
-            max-height: 297mm !important;
-            min-height: 297mm !important;
+            height: 296.5mm !important;
+            max-height: 296.5mm !important;
             overflow: hidden !important;
             box-shadow: none !important;
+            border: none !important;
             border-radius: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
@@ -938,9 +992,8 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
             position: relative !important;
             display: block !important;
             width: 210mm !important;
-            height: 297mm !important;
-            max-height: 297mm !important;
-            min-height: 297mm !important;
+            height: 296.5mm !important;
+            max-height: 296.5mm !important;
             box-sizing: border-box !important;
             transform: none !important;
             margin: 0 !important;
@@ -1222,7 +1275,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
         </header>
 
         {/* FOGLI A4 SEPARATI CON CORRISPONDENZA 1:1 ALLA STAMPA */}
-        <div className="w-full flex-1 flex flex-col items-center py-6 px-2 sm:px-4">
+        <div className="w-full flex-1 flex flex-col items-center py-6 px-2 sm:px-4 print-sheets-container">
           {activePages.map((pageBlockIds, pageIdx) => (
             <div 
               key={pageIdx} 
@@ -1310,7 +1363,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
             paddingLeft: `${marginLateralMm}mm`,
             paddingRight: `${marginLateralMm}mm`,
           }}
-          className="font-sans text-[10pt] leading-normal"
+          className="font-sans text-[10pt] leading-normal print-hidden"
         >
           {/* Misurazione per il logo secondario se presente */}
           {logoSecondarioUrl && (
