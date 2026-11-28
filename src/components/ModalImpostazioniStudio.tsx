@@ -12,10 +12,8 @@ import {
   Save, 
   CheckCircle,
   MoveVertical,
-  ExternalLink,
   ShieldCheck,
   AlertCircle,
-  Key,
   RefreshCw,
   LogOut,
   FolderTree
@@ -82,8 +80,6 @@ export const ModalImpostazioniStudio: React.FC<ModalImpostazioniStudioProps> = (
   const [connectingGoogle, setConnectingGoogle] = useState(false);
   const [connectingDropbox, setConnectingDropbox] = useState(false);
   const [cloudStatusMsg, setCloudStatusMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-  const [showDriveGuide, setShowDriveGuide] = useState(false);
-  const [showDropboxGuide, setShowDropboxGuide] = useState(false);
 
   const applyValues = (d: Partial<ImpostazioniStudioCache>) => {
     if (d.nome_studio !== undefined) setNomeStudio(d.nome_studio || '');

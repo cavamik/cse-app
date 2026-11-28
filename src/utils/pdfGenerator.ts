@@ -1,5 +1,5 @@
 import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
+import html2canvas from 'html2canvas-pro';
 
 /**
  * Converte gli elementi DOM delle pagine A4 (.print-sheet-a4) in un vero Blob PDF
