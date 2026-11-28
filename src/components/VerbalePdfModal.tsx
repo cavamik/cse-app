@@ -3,10 +3,7 @@ import { createPortal } from 'react-dom';
 import { 
   X, 
   Printer, 
-  Upload, 
-  Image as ImageIcon, 
   Sliders, 
-  MoveVertical, 
   Loader2, 
   ZoomIn, 
   ZoomOut, 
@@ -37,7 +34,6 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
   cantiere,
   onOpenSettings
 }) => {
-  const [loadingAssets, setLoadingAssets] = useState(false);
   const [studioSettings, setStudioSettings] = useState<ImpostazioniStudioCache | null>(null);
 
   // Stati Cloud Upload
@@ -324,132 +320,6 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
     }
   };
 
-  // Upload Logo Principale (Pagina 1)
-  const handleUploadLogo = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setLoadingAssets(true);
-    try {
-      const ext = file.name.split('.').pop() || 'svg';
-      const path = `studio/logo_studio_${Date.now()}.${ext}`;
-
-      const { error: upErr } = await supabase.storage
-        .from('foto-sopralluoghi')
-        .upload(path, file, {
-          contentType: file.type || 'image/svg+xml',
-          upsert: true
-        });
-
-      if (upErr) throw upErr;
-
-      const { data: pData } = supabase.storage.from('foto-sopralluoghi').getPublicUrl(path);
-      const url = pData.publicUrl;
-
-      await updateSettingInDb('logo_url', url);
-
-      setLogoStudio(url);
-      alert('Logo principale salvato su Supabase Cloud con successo!');
-    } catch (err: any) {
-      alert('Errore caricamento logo: ' + err.message);
-    } finally {
-      setLoadingAssets(false);
-    }
-  };
-
-  const handleRemoveLogo = async () => {
-    setLogoStudio(null);
-    if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem('cantierhub_logo_url');
-    }
-    await updateSettingInDb('logo_url', null);
-  };
-
-  const handleSpazioDopoLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = Math.max(0, parseInt(e.target.value, 10) || 0);
-    setSpazioDopoLogoMm(val);
-    updateSettingInDb('spazio_dopo_logo_mm', val);
-  };
-
-  // Upload Logo Secondario (Pagine > 1)
-  const handleUploadLogoSecondario = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setLoadingAssets(true);
-    try {
-      const ext = file.name.split('.').pop() || 'svg';
-      const path = `studio/logo_secondario_${Date.now()}.${ext}`;
-
-      const { error: upErr } = await supabase.storage
-        .from('foto-sopralluoghi')
-        .upload(path, file, {
-          contentType: file.type || 'image/svg+xml',
-          upsert: true
-        });
-
-      if (upErr) throw upErr;
-
-      const { data: pData } = supabase.storage.from('foto-sopralluoghi').getPublicUrl(path);
-      const url = pData.publicUrl;
-
-      await updateSettingInDb('logo_secondario_url', url);
-
-      setLogoSecondarioUrl(url);
-      alert('Logo secondario per le pagine successive salvato con successo!');
-    } catch (err: any) {
-      alert('Errore caricamento logo secondario: ' + err.message);
-    } finally {
-      setLoadingAssets(false);
-    }
-  };
-
-  const handleRemoveLogoSecondario = async () => {
-    setLogoSecondarioUrl(null);
-    if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem('cantierhub_logo_secondario_url');
-    }
-    await updateSettingInDb('logo_secondario_url', null);
-  };
-
-  const handleSpazioDopoLogoSecondarioChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = Math.max(0, parseInt(e.target.value, 10) || 0);
-    setSpazioDopoLogoSecondarioMm(val);
-    updateSettingInDb('spazio_dopo_logo_secondario_mm', val);
-  };
-
-  // Upload Timbro PNG
-  const handleUploadTimbro = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setLoadingAssets(true);
-    try {
-      const path = `studio/timbro_firma_${Date.now()}.png`;
-
-      const { error: upErr } = await supabase.storage
-        .from('foto-sopralluoghi')
-        .upload(path, file, {
-          contentType: 'image/png',
-          upsert: true
-        });
-
-      if (upErr) throw upErr;
-
-      const { data: pData } = supabase.storage.from('foto-sopralluoghi').getPublicUrl(path);
-      const url = pData.publicUrl;
-
-      await updateSettingInDb('timbro_url', url);
-
-      setTimbroFirma(url);
-      alert('Timbro salvato su Supabase Cloud con successo!');
-    } catch (err: any) {
-      alert('Errore caricamento timbro: ' + err.message);
-    } finally {
-      setLoadingAssets(false);
-    }
-  };
-
   const handleMarginTopChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = Math.max(0, parseInt(e.target.value, 10) || 0);
     setMarginTopMm(val);
@@ -466,18 +336,6 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
     const val = Math.max(0, parseInt(e.target.value, 10) || 0);
     setMarginLateralMm(val);
     updateSettingInDb('margin_lateral_mm', val);
-  };
-
-  const handleTimbroMarginChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = parseInt(e.target.value, 10);
-    setTimbroMarginMm(val);
-    updateSettingInDb('timbro_margin_mm', val);
-  };
-
-  const handleTimbroHeightChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const val = parseFloat(e.target.value);
-    setTimbroHeightCm(val);
-    updateSettingInDb('timbro_height_cm', val);
   };
 
   const handleFotoHeightChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -1162,133 +1020,9 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
         <header className="sticky top-0 left-0 right-0 z-[10000] w-full bg-slate-900 border-b border-slate-800 shadow-xl px-3 sm:px-4 py-2 print-hidden backdrop-blur-md">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5 text-xs">
             
-            {/* Controlli Personalizzazione Documento (Logo 1, Logo 2, Timbro, Margini) */}
+            {/* Controlli Personalizzazione Margini e Foto */}
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              
-              {/* 1. LOGO PRINCIPALE (PAGINA 1) */}
-              <div className="flex items-center gap-1.5 bg-slate-950 px-2 py-1.5 rounded-lg border border-slate-800">
-                <label className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded border border-slate-700 flex items-center gap-1.5 cursor-pointer transition text-xs">
-                  {loadingAssets ? <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-400" /> : <Upload className="w-3.5 h-3.5 text-amber-400" />}
-                  <span>{logoStudio ? 'Logo 1' : '+ Logo 1'}</span>
-                  <input 
-                    type="file" 
-                    accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" 
-                    onChange={handleUploadLogo} 
-                    disabled={loadingAssets}
-                    className="hidden" 
-                  />
-                </label>
-
-                {logoStudio && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handleRemoveLogo}
-                      title="Rimuovi Logo Principale"
-                      className="p-1 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded transition cursor-pointer"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                    <label className="flex items-center gap-1 text-slate-300 pl-1.5 border-l border-slate-800 text-xs" title="Spazio vuoto dopo il Logo di Pagina 1 (in mm)">
-                      <span className="text-slate-400 text-xs">Spazio:</span>
-                      <input
-                        type="number"
-                        min="0"
-                        max="50"
-                        value={spazioDopoLogoMm}
-                        onChange={handleSpazioDopoLogoChange}
-                        className="w-12 bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-center text-white font-mono text-xs focus:border-amber-400 focus:outline-none"
-                      />
-                      <span className="text-slate-500 text-[11px]">mm</span>
-                    </label>
-                  </>
-                )}
-              </div>
-
-              {/* 2. LOGO SECONDARIO (PAGINE SUCCESSIVE > 1) */}
-              <div className="flex items-center gap-1.5 bg-slate-950 px-2 py-1.5 rounded-lg border border-slate-800">
-                <label className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded border border-slate-700 flex items-center gap-1.5 cursor-pointer transition text-xs" title="Carica intestazione per le pagine successive alla prima">
-                  {loadingAssets ? <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-400" /> : <Upload className="w-3.5 h-3.5 text-blue-400" />}
-                  <span>{logoSecondarioUrl ? 'Logo 2 (Pag > 1)' : '+ Logo 2 (Pag > 1)'}</span>
-                  <input 
-                    type="file" 
-                    accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" 
-                    onChange={handleUploadLogoSecondario} 
-                    disabled={loadingAssets}
-                    className="hidden" 
-                  />
-                </label>
-
-                {logoSecondarioUrl && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handleRemoveLogoSecondario}
-                      title="Rimuovi Logo Secondario"
-                      className="p-1 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded transition cursor-pointer"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                    <label className="flex items-center gap-1 text-slate-300 pl-1.5 border-l border-slate-800 text-xs" title="Spazio vuoto dopo il Logo nelle pagine successive (in mm)">
-                      <span className="text-slate-400 text-xs">Spazio:</span>
-                      <input
-                        type="number"
-                        min="0"
-                        max="50"
-                        value={spazioDopoLogoSecondarioMm}
-                        onChange={handleSpazioDopoLogoSecondarioChange}
-                        className="w-12 bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-center text-white font-mono text-xs focus:border-amber-400 focus:outline-none"
-                      />
-                      <span className="text-slate-500 text-[11px]">mm</span>
-                    </label>
-                  </>
-                )}
-              </div>
-
-              {/* 3. TIMBRO E FIRMA */}
-              <div className="flex items-center gap-1.5 bg-slate-950 px-2 py-1.5 rounded-lg border border-slate-800">
-                <label className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded border border-slate-700 flex items-center gap-1.5 cursor-pointer transition text-xs">
-                  <ImageIcon className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>{timbroFirma ? 'Timbro' : '+ Timbro'}</span>
-                  <input 
-                    type="file" 
-                    accept="image/png,image/webp" 
-                    onChange={handleUploadTimbro} 
-                    disabled={loadingAssets}
-                    className="hidden" 
-                  />
-                </label>
-
-                {timbroFirma && (
-                  <div className="flex items-center gap-1.5 pl-1.5 border-l border-slate-800 text-xs">
-                    <span className="text-slate-400 text-xs">H:</span>
-                    <select
-                      value={timbroHeightCm}
-                      onChange={handleTimbroHeightChange}
-                      className="bg-slate-900 text-white font-bold text-xs px-1.5 py-1 rounded border border-slate-700 cursor-pointer focus:border-amber-400 focus:outline-none"
-                    >
-                      <option value="3">3cm</option>
-                      <option value="4">4cm</option>
-                      <option value="5">5cm</option>
-                      <option value="6">6cm</option>
-                    </select>
-                    <MoveVertical className="w-3.5 h-3.5 text-amber-400 ml-1" />
-                    <input
-                      type="range"
-                      min="-25"
-                      max="15"
-                      step="1"
-                      value={timbroMarginMm}
-                      onChange={handleTimbroMarginChange}
-                      className="w-14 accent-amber-500 cursor-pointer"
-                      title="Offset verticale timbro rispetto alla firma"
-                    />
-                    <span className="font-mono text-white text-xs w-6 text-right">{timbroMarginMm}mm</span>
-                  </div>
-                )}
-              </div>
-
-              {/* 4. MARGINI FOGLIO A4 */}
+              {/* MARGINI FOGLIO A4 */}
               <div className="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800 text-slate-300 text-xs">
                 <span className="font-bold text-amber-400 text-xs">Margini:</span>
                 <label className="flex items-center gap-1" title="Margine Superiore">
@@ -1327,7 +1061,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                 <span className="text-slate-500 text-[11px]">mm</span>
               </div>
 
-              {/* 5. ALTEZZA FOTO */}
+              {/* ALTEZZA FOTO */}
               <div className="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800 text-slate-300 text-xs">
                 <Sliders className="w-3.5 h-3.5 text-emerald-400" />
                 <span className="text-slate-400 text-xs font-semibold">H.Foto:</span>
@@ -1341,7 +1075,6 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                   <option value="6">6 cm</option>
                 </select>
               </div>
-
             </div>
 
             {/* Controlli Zoom Schermo & Azioni di Stampa */}
