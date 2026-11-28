@@ -51,6 +51,15 @@ export function extractStoragePath(url: string, bucketName = 'foto-sopralluoghi'
 
 export interface ImpostazioniStudioCache {
   id: string;
+  nome_studio?: string | null;
+  titolo_professionale?: string | null;
+  nome?: string | null;
+  cognome?: string | null;
+  codice_fiscale?: string | null;
+  partita_iva?: string | null;
+  email?: string | null;
+  indirizzo_studio?: string | null;
+  telefono?: string | null;
   logo_url?: string | null;
   timbro_url?: string | null;
   margin_top_mm?: number | null;
@@ -62,6 +71,15 @@ export interface ImpostazioniStudioCache {
   spazio_dopo_logo_mm?: number | null;
   logo_secondario_url?: string | null;
   spazio_dopo_logo_secondario_mm?: number | null;
+  cloud_provider?: 'google_drive' | 'dropbox' | null;
+  cloud_folder?: string | null;
+  google_client_id?: string | null;
+  google_access_token?: string | null;
+  google_user_email?: string | null;
+  dropbox_app_key?: string | null;
+  dropbox_access_token?: string | null;
+  dropbox_user_email?: string | null;
+  updated_at?: string | null;
 }
 
 /**

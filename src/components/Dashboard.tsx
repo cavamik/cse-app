@@ -6,7 +6,8 @@ import {
   UserCheck, 
   ArrowRight, 
   FolderOpen,
-  CalendarClock
+  CalendarClock,
+  Edit3
 } from 'lucide-react';
 import type { Cantiere, DashboardStats, Sopralluogo } from '../types';
 
@@ -15,6 +16,7 @@ interface DashboardProps {
   cantieri: Cantiere[];
   sopralluoghi?: Sopralluogo[];
   onNewCantiere: () => void;
+  onEditCantiere?: (cantiere: Cantiere) => void;
   onSelectCantiere: (cantiereId: string) => void;
 }
 
@@ -23,6 +25,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   cantieri,
   sopralluoghi = [],
   onNewCantiere,
+  onEditCantiere,
   onSelectCantiere,
 }) => {
   // Trova la data/ora dell'ultimo sopralluogo per ciascun cantiere
@@ -107,13 +110,32 @@ export const Dashboard: React.FC<DashboardProps> = ({
               >
                 <div className="space-y-2">
                   <div className="flex justify-between items-start gap-2">
-                    <h3 className="text-base font-bold text-white hover:text-amber-400 transition">
-                      {cantiere.nome}
-                    </h3>
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5" />
-                      In Corso
-                    </span>
+                    <div>
+                      <h3 className="text-base font-bold text-white hover:text-amber-400 transition">
+                        {cantiere.nome}
+                      </h3>
+                      {cantiere.sigla && (
+                        <span className="inline-block text-[10px] font-mono text-amber-400 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded mt-1 font-semibold">
+                          Sigla: {cantiere.sigla}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {onEditCantiere && (
+                        <button
+                          type="button"
+                          onClick={() => onEditCantiere(cantiere)}
+                          title="Modifica anagrafica cantiere e sigla"
+                          className="p-1 hover:bg-slate-800 text-slate-400 hover:text-amber-400 rounded cursor-pointer transition"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5" />
+                        In Corso
+                      </span>
+                    </div>
                   </div>
 
                   {/* Badge data ultimo sopralluogo */}

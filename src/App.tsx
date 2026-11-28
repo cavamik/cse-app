@@ -6,6 +6,7 @@ import { ModalSopralluogo } from './components/ModalSopralluogo';
 import { SopralluoghiView } from './components/SopralluoghiView';
 import { ImpreseView } from './components/ImpreseView';
 import { VerbalePdfModal } from './components/VerbalePdfModal';
+import { ModalImpostazioniStudio } from './components/ModalImpostazioniStudio';
 import type { Cantiere, Sopralluogo, Impresa, DashboardStats, NavTab, PendingSopralluogo, TipoVerbale } from './types';
 import { supabase } from './lib/supabaseClient';
 import { 
@@ -29,7 +30,10 @@ export const App: React.FC = () => {
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
 
   const [isModalCantiereOpen, setIsModalCantiereOpen] = useState<boolean>(false);
+  const [cantiereToEdit, setCantiereToEdit] = useState<Cantiere | null>(null);
   const [isModalSopralluogoOpen, setIsModalSopralluogoOpen] = useState<boolean>(false);
+  const [isSettingsModalOpen, setIsSettingsModalOpen] = useState<boolean>(false);
+  const [studioInfo, setStudioInfo] = useState<{ studio?: string; professionista?: string }>({});
 
   const [sopralluogoToEdit, setSopralluogoToEdit] = useState<Sopralluogo | null>(null);
   const [initialTipoVerbale, setInitialTipoVerbale] = useState<TipoVerbale>('CSE');
@@ -135,11 +139,12 @@ export const App: React.FC = () => {
   // Carica i dati locali da IndexedDB (cache + pending)
   const loadLocalData = useCallback(async () => {
     try {
-      const [cachedCantieri, cachedImprese, cachedSopr, pendingList] = await Promise.all([
+      const [cachedCantieri, cachedImprese, cachedSopr, pendingList, cachedSettings] = await Promise.all([
         getCachedData<Cantiere[]>(OFFLINE_KEYS.CANTIERI),
         getCachedData<Impresa[]>(OFFLINE_KEYS.IMPRESE),
         getCachedData<Sopralluogo[]>(OFFLINE_KEYS.SOPRALLUOGHI),
         getPendingSopralluoghi(),
+        getCachedData<any>(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO),
       ]);
 
       if (cachedCantieri && cachedCantieri.length > 0) {
@@ -147,6 +152,10 @@ export const App: React.FC = () => {
       }
       if (cachedImprese && cachedImprese.length > 0) {
         setImprese(cachedImprese);
+      }
+      if (cachedSettings) {
+        const prof = [cachedSettings.titolo_professionale, cachedSettings.nome, cachedSettings.cognome].filter(Boolean).join(' ');
+        setStudioInfo({ studio: cachedSettings.nome_studio || '', professionista: prof });
       }
 
       setPendingCount(pendingList.length);
@@ -217,6 +226,7 @@ export const App: React.FC = () => {
       const mappedCantieri: Cantiere[] = (cData || []).map((item: any) => ({
         id: item.id,
         nome: item.denominazione || item.codice,
+        sigla: item.sigla || '',
         indirizzo: item.indirizzo || 'Non specificato',
         committente: item.committente || 'N.D.',
         direttore_lavori: item.direttore_lavori || '',
@@ -309,6 +319,8 @@ export const App: React.FC = () => {
           spazio_dopo_logo_secondario_mm: stData.spazio_dopo_logo_secondario_mm ?? cachedSt?.spazio_dopo_logo_secondario_mm ?? (typeof localStorage !== 'undefined' && localStorage.getItem('cantierhub_spazio_dopo_logo_secondario_mm') ? Number(localStorage.getItem('cantierhub_spazio_dopo_logo_secondario_mm')) : null),
         };
         await setCachedData(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO, mergedSt);
+        const prof = [mergedSt.titolo_professionale, mergedSt.nome, mergedSt.cognome].filter(Boolean).join(' ');
+        setStudioInfo({ studio: mergedSt.nome_studio || '', professionista: prof });
       }
 
       // Calcolo metriche
@@ -469,6 +481,7 @@ export const App: React.FC = () => {
         pendingCount={pendingCount}
         isSyncing={isSyncing}
         onSync={triggerSync}
+        onOpenSettings={() => setIsSettingsModalOpen(true)}
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
@@ -478,7 +491,14 @@ export const App: React.FC = () => {
             stats={stats}
             cantieri={cantieri}
             sopralluoghi={sopralluoghi}
-            onNewCantiere={() => setIsModalCantiereOpen(true)}
+            onNewCantiere={() => {
+              setCantiereToEdit(null);
+              setIsModalCantiereOpen(true);
+            }}
+            onEditCantiere={(cantiere) => {
+              setCantiereToEdit(cantiere);
+              setIsModalCantiereOpen(true);
+            }}
             onSelectCantiere={handleOpenSopralluoghiCantiere}
           />
         )}
@@ -533,11 +553,15 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Modale Nuovo Cantiere */}
+      {/* Modale Cantiere (Nuovo / Modifica) */}
       <ModalCantiere
         isOpen={isModalCantiereOpen}
-        onClose={() => setIsModalCantiereOpen(false)}
+        onClose={() => {
+          setIsModalCantiereOpen(false);
+          setCantiereToEdit(null);
+        }}
         onSuccess={fetchData}
+        cantiereToEdit={cantiereToEdit}
       />
 
       {/* Modale Sopralluogo */}
@@ -563,11 +587,19 @@ export const App: React.FC = () => {
           onClose={() => setSopralluogoForPdf(null)}
           sopralluogo={sopralluogoForPdf}
           cantiere={cantieri.find(c => c.id === sopralluogoForPdf.cantiere_id)}
+          onOpenSettings={() => setIsSettingsModalOpen(true)}
         />
       )}
 
+      {/* Modale Impostazioni Studio & Cloud */}
+      <ModalImpostazioniStudio
+        isOpen={isSettingsModalOpen}
+        onClose={() => setIsSettingsModalOpen(false)}
+        onSuccess={fetchData}
+      />
+
       <footer className="border-t border-slate-900 bg-slate-950/80 py-4 text-center text-xs text-slate-400 mt-12 print:hidden">
-        CantierHub &bull; Arch. Michele Cavalleri &bull; Hub di Gestione Cantiere (CSE &bull; DL &bull; Rilievi) &bull; Offline-First Engine
+        CantierHub &bull; {studioInfo.professionista || studioInfo.studio || 'Studio Tecnico Professionale'} &bull; Hub di Gestione Cantiere (CSE &bull; DL &bull; Rilievi) &bull; Offline-First Engine
       </footer>
     </div>
   );

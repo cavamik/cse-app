@@ -173,8 +173,15 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
       });
     }
   }, [currentStep, viewMode]);
+  const getCurrentTimeStr = () => {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    return `${hh}:${mm}`;
+  };
+
   const [dataSopralluogo, setDataSopralluogo] = useState(() => new Date().toISOString().split('T')[0]);
-  const [oraSopralluogo, setOraSopralluogo] = useState('09:00');
+  const [oraSopralluogo, setOraSopralluogo] = useState(getCurrentTimeStr);
   const [argomentiDiscussi, setArgomentiDiscussi] = useState('');
 
   // Campi dedicati Direzione Lavori (DL)
@@ -251,7 +258,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
       setTipoVerbale(sopralluogoToEdit.tipo_verbale || initialTipoVerbale || 'CSE');
       setCantiereId(sopralluogoToEdit.cantiere_id);
       setDataSopralluogo(sopralluogoToEdit.data);
-      setOraSopralluogo(sopralluogoToEdit.ora || '09:00');
+      setOraSopralluogo(sopralluogoToEdit.ora || getCurrentTimeStr());
       setArgomentiDiscussi(sopralluogoToEdit.argomenti_discussi || '');
       setCondizioniMeteo(sopralluogoToEdit.condizioni_meteo || 'Sereno - Cantiere regolarmente operativo');
       setOrdiniServizio(sopralluogoToEdit.ordini_servizio || '');
@@ -314,7 +321,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
       });
 
       setDataSopralluogo(new Date().toISOString().split('T')[0]);
-      setOraSopralluogo('09:00');
+      setOraSopralluogo(getCurrentTimeStr());
       setFasiLavoro([{ id: crypto.randomUUID(), descrizione: '', impresa: '' }]);
       setArgomentiDiscussi('');
       setCondizioniMeteo('Sereno - Cantiere regolarmente operativo');
@@ -468,7 +475,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
         cantiere_id: cantiereId || '',
         tipo_verbale: tipoVerbale,
         data: dataSopralluogo || new Date().toISOString().split('T')[0],
-        ora: oraSopralluogo || '09:00',
+        ora: oraSopralluogo || getCurrentTimeStr(),
         lavorazioni_in_corso: lavorazioniSintetiche || '',
         fasi_lavoro: fasiLavoro || [],
         imprese_presenti: arrayStringheImpresePresenti || [],
@@ -982,7 +989,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
         cantiere_id: cantiereId,
         tipo_verbale: tipoVerbale,
         data: dataSopralluogo,
-        ora: oraSopralluogo,
+        ora: oraSopralluogo || getCurrentTimeStr(),
         lavorazioni_in_corso: lavorazioniSintetiche || '',
         fasi_lavoro: fasiValide,
         imprese_presenti: arrayStringheImpresePresenti || [],

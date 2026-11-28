@@ -16,6 +16,7 @@ export type TipoVerbale = 'CSE' | 'DL' | 'RILIEVO';
 export interface Cantiere {
   id: string;
   nome: string;
+  sigla?: string; // Sigla o nome abbreviato per archiviazione automatica file (es. "Betulle")
   indirizzo: string;
   committente: string;
   direttore_lavori?: string;

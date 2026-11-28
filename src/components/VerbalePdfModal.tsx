@@ -1,24 +1,55 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Printer, Upload, Image as ImageIcon, Sliders, MoveVertical, Loader2, ZoomIn, ZoomOut } from 'lucide-react';
+import { 
+  X, 
+  Printer, 
+  Upload, 
+  Image as ImageIcon, 
+  Sliders, 
+  MoveVertical, 
+  Loader2, 
+  ZoomIn, 
+  ZoomOut, 
+  Cloud, 
+  CheckCircle2, 
+  AlertCircle, 
+  ExternalLink,
+  Settings
+} from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { getCachedData, setCachedData, OFFLINE_KEYS, type ImpostazioniStudioCache } from '../lib/offlineStore';
 import type { Sopralluogo, Cantiere } from '../types';
+import { generatePdfBlobFromSheets } from '../utils/pdfGenerator';
+import { uploadVerbaleToCloud } from '../services/cloudStorage';
 
 interface VerbalePdfModalProps {
   isOpen: boolean;
   onClose: () => void;
   sopralluogo: Sopralluogo;
   cantiere?: Cantiere;
+  onOpenSettings?: () => void;
 }
 
 export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
   isOpen,
   onClose,
   sopralluogo,
-  cantiere
+  cantiere,
+  onOpenSettings
 }) => {
   const [loadingAssets, setLoadingAssets] = useState(false);
+  const [studioSettings, setStudioSettings] = useState<ImpostazioniStudioCache | null>(null);
+
+  // Stati Cloud Upload
+  const [uploadingCloud, setUploadingCloud] = useState(false);
+  const [uploadProgressMsg, setUploadProgressMsg] = useState<string>('');
+  const [cloudToast, setCloudToast] = useState<{ type: 'success' | 'error' | 'warning'; text: string; link?: string } | null>(null);
+  const [overwriteDialog, setOverwriteDialog] = useState<{
+    filename: string;
+    fullPath: string;
+    provider: 'google_drive' | 'dropbox';
+    resolve: (confirm: boolean) => void;
+  } | null>(null);
 
   // Logo Principale (Pagina 1) & Spaziatura
   const [logoStudio, setLogoStudio] = useState<string | null>(null);
@@ -49,6 +80,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
 
   useEffect(() => {
     const applySettings = (data: Partial<ImpostazioniStudioCache>) => {
+      setStudioSettings(prev => ({ ...(prev || { id: 'principale' }), ...data }));
       if (data.logo_url) setLogoStudio(data.logo_url);
       if (data.timbro_url) setTimbroFirma(data.timbro_url);
       if (data.margin_top_mm !== null && data.margin_top_mm !== undefined) setMarginTopMm(Number(data.margin_top_mm));
@@ -146,6 +178,118 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
       })
     );
     window.print();
+  };
+
+  // Caricamento del verbale su Cloud (Google Drive / Dropbox)
+  const handleUploadCloud = async () => {
+    if (!cantiere) {
+      setCloudToast({
+        type: 'error',
+        text: 'Dati del cantiere mancanti: impossibile determinare il percorso di salvataggio.'
+      });
+      return;
+    }
+
+    // Ricarica le impostazioni più recenti se necessario
+    let currentSettings = studioSettings;
+    if (!currentSettings || (!currentSettings.google_access_token && !currentSettings.dropbox_access_token)) {
+      const cached = await getCachedData<ImpostazioniStudioCache>(OFFLINE_KEYS.IMPOSTAZIONI_STUDIO);
+      if (cached) {
+        currentSettings = cached;
+        setStudioSettings(cached);
+      }
+    }
+
+    const provider = currentSettings?.cloud_provider || 'google_drive';
+    const isDropbox = provider === 'dropbox';
+
+    if (isDropbox && !currentSettings?.dropbox_access_token) {
+      setCloudToast({
+        type: 'warning',
+        text: 'Nessun account Dropbox collegato. Apri le Impostazioni Studio (⚙️) per collegare il tuo account Dropbox.'
+      });
+      return;
+    }
+
+    if (!isDropbox && !currentSettings?.google_access_token) {
+      setCloudToast({
+        type: 'warning',
+        text: 'Nessun account Google Drive collegato. Apri le Impostazioni Studio (⚙️) per collegare il tuo account Google.'
+      });
+      return;
+    }
+
+    setUploadingCloud(true);
+    setCloudToast(null);
+    setUploadProgressMsg('Generazione del documento PDF in corso...');
+
+    try {
+      // 1. Raccoglie tutti i fogli A4
+      const sheetElements = Array.from(
+        document.querySelectorAll('#print-portal-root .print-sheet-a4')
+      ) as HTMLElement[];
+
+      if (!sheetElements || sheetElements.length === 0) {
+        throw new Error('Nessuna pagina A4 trovata nel visualizzatore.');
+      }
+
+      // 2. Genera il blob PDF
+      const pdfBlob = await generatePdfBlobFromSheets(sheetElements, (curr, total) => {
+        setUploadProgressMsg(`Elaborazione pagina ${curr} di ${total}...`);
+      });
+
+      setUploadProgressMsg(`Connessione a ${isDropbox ? 'Dropbox' : 'Google Drive'}...`);
+
+      // 3. Esegue l'upload con controllo sovrascrittura
+      const res = await uploadVerbaleToCloud({
+        provider,
+        cantiere,
+        sopralluogo,
+        pdfBlob,
+        rootFolder: currentSettings?.cloud_folder || 'CantierHUB',
+        googleToken: currentSettings?.google_access_token || undefined,
+        dropboxToken: currentSettings?.dropbox_access_token || undefined,
+        onConfirmOverwrite: (filename, fullPath, prov) => {
+          return new Promise<boolean>((resolve) => {
+            setOverwriteDialog({
+              filename,
+              fullPath,
+              provider: prov,
+              resolve
+            });
+          });
+        }
+      });
+
+      if (res.success) {
+        setCloudToast({
+          type: 'success',
+          text: `Verbale archiviato con successo su ${isDropbox ? 'Dropbox' : 'Google Drive'}!`,
+          link: res.webViewLink
+        });
+      } else if (res.error) {
+        if (res.error.includes('annullato')) {
+          setCloudToast({
+            type: 'warning',
+            text: 'Caricamento annullato: il file esistente non è stato sovrascritto.'
+          });
+        } else {
+          setCloudToast({
+            type: 'error',
+            text: res.error
+          });
+        }
+      }
+    } catch (err: any) {
+      console.error('Errore durante il caricamento su cloud:', err);
+      setCloudToast({
+        type: 'error',
+        text: err.message || 'Errore imprevisto durante il caricamento cloud.'
+      });
+    } finally {
+      setUploadingCloud(false);
+      setUploadProgressMsg('');
+    }
   };
 
   const updateSettingInDb = async (field: string, value: any) => {
@@ -1249,6 +1393,31 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                 </span>
               </div>
 
+              {/* Pulsante Carica su Cloud */}
+              <button
+                type="button"
+                onClick={handleUploadCloud}
+                disabled={uploadingCloud}
+                className="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold rounded-xl flex items-center gap-1.5 shadow-lg shadow-blue-500/20 transition cursor-pointer text-xs"
+                title={
+                  studioSettings?.cloud_provider === 'dropbox'
+                    ? 'Salva il verbale su Dropbox nella cartella del cantiere'
+                    : 'Salva il verbale su Google Drive nella cartella del cantiere'
+                }
+              >
+                {uploadingCloud ? (
+                  <Loader2 className="w-4 h-4 animate-spin text-white" />
+                ) : (
+                  <Cloud className="w-4 h-4 text-blue-200" />
+                )}
+                <span className="hidden sm:inline">
+                  {studioSettings?.cloud_provider === 'dropbox' ? 'Carica su Dropbox' : 'Carica su Drive'}
+                </span>
+                <span className="sm:hidden">
+                  {studioSettings?.cloud_provider === 'dropbox' ? 'Dropbox' : 'Drive'}
+                </span>
+              </button>
+
               {/* Pulsante Stampa / Salva in PDF */}
               <button
                 type="button"
@@ -1273,6 +1442,70 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
 
           </div>
         </header>
+
+        {/* Banner Avanzamento Upload Cloud */}
+        {uploadingCloud && (
+          <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[10001] bg-blue-600 text-white px-4 py-2 rounded-full shadow-2xl flex items-center gap-2 text-xs font-semibold animate-in fade-in slide-in-from-top-2">
+            <Loader2 className="w-4 h-4 animate-spin" />
+            <span>{uploadProgressMsg || 'Caricamento su Cloud in corso...'}</span>
+          </div>
+        )}
+
+        {/* Notifica Toast Cloud */}
+        {cloudToast && (
+          <div className="fixed top-14 left-1/2 -translate-x-1/2 z-[10001] max-w-md w-full px-4 animate-in fade-in slide-in-from-top-2">
+            <div
+              className={`p-3.5 rounded-2xl shadow-2xl border flex items-start justify-between gap-3 text-xs ${
+                cloudToast.type === 'success'
+                  ? 'bg-slate-900 border-emerald-500/50 text-white'
+                  : cloudToast.type === 'warning'
+                  ? 'bg-slate-900 border-amber-500/50 text-white'
+                  : 'bg-slate-900 border-rose-500/50 text-white'
+              }`}
+            >
+              <div className="flex items-start gap-2.5">
+                {cloudToast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />}
+                {cloudToast.type === 'warning' && <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />}
+                {cloudToast.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />}
+                <div className="space-y-1">
+                  <p className="font-semibold">{cloudToast.text}</p>
+                  {cloudToast.link && (
+                    <a
+                      href={cloudToast.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 font-bold underline"
+                    >
+                      <span>Visualizza file su Drive</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                  {cloudToast.type === 'warning' && onOpenSettings && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCloudToast(null);
+                        onClose();
+                        onOpenSettings();
+                      }}
+                      className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-bold underline pt-1 cursor-pointer"
+                    >
+                      <Settings className="w-3.5 h-3.5" />
+                      <span>Apri Impostazioni Studio</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCloudToast(null)}
+                className="text-slate-400 hover:text-white p-0.5 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* FOGLI A4 SEPARATI CON CORRISPONDENZA 1:1 ALLA STAMPA */}
         <div className="w-full flex-1 flex flex-col items-center py-6 px-2 sm:px-4 print-sheets-container">
@@ -1387,6 +1620,57 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
             </div>
           ))}
         </div>
+
+        {/* Modale di Conferma Sovrascrittura */}
+        {overwriteDialog && (
+          <div className="fixed inset-0 z-[20000] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="bg-slate-900 border border-amber-500/40 rounded-2xl p-5 max-w-md w-full shadow-2xl text-left space-y-4 animate-in zoom-in-95">
+              <div className="flex items-center gap-3 text-amber-400">
+                <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 shrink-0">
+                  <AlertCircle className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-base text-white">Verbale già presente</h3>
+                  <p className="text-xs text-slate-400">
+                    Controllo archivio su {overwriteDialog.provider === 'dropbox' ? 'Dropbox' : 'Google Drive'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono break-all space-y-1">
+                <span className="text-slate-500 text-[10px] uppercase font-sans font-bold block">Percorso file archivio:</span>
+                <span className="text-amber-300">{overwriteDialog.fullPath}</span>
+              </div>
+
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Il file <strong>{overwriteDialog.filename}</strong> esiste già nella cartella di destinazione. Desideri <strong>sovrascriverlo</strong> con la versione attuale aggiornata?
+              </p>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    overwriteDialog.resolve(false);
+                    setOverwriteDialog(null);
+                  }}
+                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold cursor-pointer transition"
+                >
+                  Annulla
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    overwriteDialog.resolve(true);
+                    setOverwriteDialog(null);
+                  }}
+                  className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold cursor-pointer transition shadow-lg shadow-amber-500/20"
+                >
+                  Sovrascrivi File
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
       </div>
     </div>,

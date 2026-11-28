@@ -9,7 +9,8 @@ import {
   Wifi,
   WifiOff,
   RefreshCw,
-  CloudUpload
+  CloudUpload,
+  Settings
 } from 'lucide-react';
 import type { NavTab } from '../types';
 
@@ -21,6 +22,7 @@ interface NavbarProps {
   pendingCount?: number;
   isSyncing?: boolean;
   onSync?: () => void;
+  onOpenSettings?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ 
@@ -30,7 +32,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   isOnline = true,
   pendingCount = 0,
   isSyncing = false,
-  onSync
+  onSync,
+  onOpenSettings
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -146,6 +149,18 @@ export const Navbar: React.FC<NavbarProps> = ({
               )}
             </div>
 
+            {/* Pulsante Impostazioni Studio (Gear Icon) */}
+            {onOpenSettings && (
+              <button
+                type="button"
+                onClick={onOpenSettings}
+                className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-amber-400 border border-slate-700 transition cursor-pointer flex items-center justify-center shrink-0"
+                title="Impostazioni Studio, Loghi e Cloud"
+              >
+                <Settings className="w-4 h-4" />
+              </button>
+            )}
+
             {/* Toggle Mobile */}
             <div className="flex md:hidden">
               <button
@@ -181,6 +196,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             );
           })}
+
+          {onOpenSettings && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenSettings();
+              }}
+              className="flex items-center space-x-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-amber-400 hover:bg-slate-800 border-t border-slate-800 mt-2 pt-2"
+            >
+              <Settings className="w-4 h-4" />
+              <span>Impostazioni Studio & Cloud</span>
+            </button>
+          )}
         </div>
       )}
     </header>

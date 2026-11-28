@@ -102,11 +102,25 @@ ALTER TABLE sopralluoghi ADD COLUMN IF NOT EXISTS note_tecniche text;
 -- Collegamento Cantieri <-> Imprese e contatti email
 ALTER TABLE imprese ADD COLUMN IF NOT EXISTS email text;
 ALTER TABLE cantieri ADD COLUMN IF NOT EXISTS imprese_ids text[] DEFAULT '{}';
+ALTER TABLE cantieri ADD COLUMN IF NOT EXISTS sigla text;
 
 -- Impostazioni intestazioni e spaziatura PDF
 ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS spazio_dopo_logo_mm numeric DEFAULT 15;
 ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS logo_secondario_url text;
 ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS spazio_dopo_logo_secondario_mm numeric DEFAULT 10;
+
+-- Dati Anagrafici Studio Professionale e Configurazione Cloud
+ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS nome_studio text;
+ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS titolo_professionale text;
+ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS nome text;
+ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS cognome text;
+ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS codice_fiscale text;
+ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS partita_iva text;
+ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS email text;
+ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS indirizzo_studio text;
+ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS telefono text;
+ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS cloud_provider text;
+ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS cloud_folder text;
 ```
 
 ### Tabella `sopralluoghi`
@@ -204,3 +218,28 @@ Tutti i file fotografici sono archiviati su Supabase Storage nel bucket pubblico
    * **Fase 3:** Rimozione dell'elemento dalla coda IndexedDB e aggiornamento dell'interfaccia utente.
 4. **Eliminazione a cascata:**
    * Quando un verbale viene eliminato, tutte le fotografie associate caricate su Supabase Storage vengono rimosse fisicamente dal bucket per non lasciare file orfani.
+
+---
+
+## 7. Archiviazione Cloud Automatica (Google Drive & Dropbox)
+
+L'applicazione include un connettore client-side per Google Drive e Dropbox con le seguenti caratteristiche:
+
+### 1. Albero Cartelle e Denominazione Standardizzata
+```
+📁 Applicazioni (creata in radice Drive / gestita nativamente da Dropbox)
+└── 📁 CantierHUB (o nome personalizzato)
+    └── 📁 {ANNO}_{NomeCantiere}             (es. 2026_Condominio Belvedere)
+        └── 📁 verbali
+            ├── 📁 CSE                       (creata all'emissione del 1° verbale CSE)
+            ├── 📁 DL                        (creata all'emissione del 1° verbale DL)
+            └── 📁 Rilievi                   (creata all'emissione del 1° verbale Rilievo)
+                └── 📄 {AAAAMMDD}_{Sigla}_Verbale.pdf  (es. 20261128_BELVEDERE_Verbale.pdf)
+```
+
+### 2. Generazione PDF Vettoriale / Canvas Lato Client
+* Il motore `utils/pdfGenerator.ts` cattura le singole pagine A4 formattate dal DOM a risoluzione raddoppiata (scala 2x, ~300 DPI) e genera un file binario `Blob` PDF in formato standard A4 (210 x 297 mm) pronto per l'upload istantaneo senza necessità di server esterni.
+
+### 3. Controllo Anti-Sovrascrittura Involontaria
+* Prima dell'invio, il servizio verifica l'eventuale presenza di un file omonimo nel percorso di destinazione.
+* In caso di corrispondenza, compare un dialogo modale di conferma: l'utente può decidere se sovrascrivere il documento archiviato con la versione aggiornata o annullare l'operazione.

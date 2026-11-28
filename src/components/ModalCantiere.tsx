@@ -1,23 +1,53 @@
-import React, { useState } from 'react';
-import { X, Building2, Plus, Loader2, UserCheck } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Building2, Plus, Loader2, UserCheck, Edit3 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
-import type { StatoCantiere } from '../types';
+import type { Cantiere, StatoCantiere } from '../types';
+import { getCachedData, setCachedData, OFFLINE_KEYS } from '../lib/offlineStore';
 
 interface ModalCantiereProps {
   isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
+  cantiereToEdit?: Cantiere | null;
 }
 
-export const ModalCantiere: React.FC<ModalCantiereProps> = ({ isOpen, onClose, onSuccess }) => {
+export const ModalCantiere: React.FC<ModalCantiereProps> = ({ 
+  isOpen, 
+  onClose, 
+  onSuccess,
+  cantiereToEdit 
+}) => {
   const [loading, setLoading] = useState(false);
   const [denominazione, setDenominazione] = useState('');
+  const [sigla, setSigla] = useState('');
   const [indirizzo, setIndirizzo] = useState('');
   const [committente, setCommittente] = useState('');
   const [direttoreLavori, setDirettoreLavori] = useState('');
   const [progettista, setProgettista] = useState('');
   const [cse, setCse] = useState('arch. Cavalleri Michele');
   const [status, setStatus] = useState<StatoCantiere>('in_corso');
+
+  useEffect(() => {
+    if (cantiereToEdit) {
+      setDenominazione(cantiereToEdit.nome || '');
+      setSigla(cantiereToEdit.sigla || '');
+      setIndirizzo(cantiereToEdit.indirizzo || '');
+      setCommittente(cantiereToEdit.committente || '');
+      setDirettoreLavori(cantiereToEdit.direttore_lavori || '');
+      setProgettista(cantiereToEdit.progettista || '');
+      setCse(cantiereToEdit.cse || 'arch. Cavalleri Michele');
+      setStatus(cantiereToEdit.stato || 'in_corso');
+    } else {
+      setDenominazione('');
+      setSigla('');
+      setIndirizzo('');
+      setCommittente('');
+      setDirettoreLavori('');
+      setProgettista('');
+      setCse('arch. Cavalleri Michele');
+      setStatus('in_corso');
+    }
+  }, [cantiereToEdit, isOpen]);
 
   if (!isOpen) return null;
 
@@ -29,13 +59,50 @@ export const ModalCantiere: React.FC<ModalCantiereProps> = ({ isOpen, onClose, o
     }
 
     setLoading(true);
-    const codiceGenerato = `CANT-${Math.floor(1000 + Math.random() * 9000)}`;
+    const cleanSigla = sigla.trim();
 
     try {
-      const { error } = await supabase.from('cantieri').insert([
-        {
+      if (cantiereToEdit) {
+        // MODIFICA CANTIERE ESISTENTE
+        const payload: Record<string, any> = {
+          denominazione: denominazione.trim(),
+          sigla: cleanSigla || null,
+          indirizzo: indirizzo.trim() || 'Non specificato',
+          committente: committente.trim() || 'N.D.',
+          direttore_lavori: direttoreLavori.trim() || '',
+          progettista: progettista.trim() || '',
+          cse: cse.trim() || 'arch. Cavalleri Michele',
+          status: status,
+        };
+
+        const { error: upErr } = await supabase
+          .from('cantieri')
+          .update(payload)
+          .eq('id', cantiereToEdit.id);
+
+        if (upErr && upErr.message.includes('sigla')) {
+          // Se la colonna sigla non esiste ancora nel DB remoto, salva senza bloccare
+          delete payload.sigla;
+          await supabase.from('cantieri').update(payload).eq('id', cantiereToEdit.id);
+        } else if (upErr) {
+          throw upErr;
+        }
+
+        // Aggiorna cache locale IndexedDB
+        const cachedCantieri = (await getCachedData<Cantiere[]>(OFFLINE_KEYS.CANTIERI)) || [];
+        const updated = cachedCantieri.map(c => 
+          c.id === cantiereToEdit.id 
+            ? { ...c, ...payload, nome: payload.denominazione, sigla: cleanSigla } 
+            : c
+        );
+        await setCachedData(OFFLINE_KEYS.CANTIERI, updated);
+      } else {
+        // CREAZIONE NUOVO CANTIERE
+        const codiceGenerato = `CANT-${Math.floor(1000 + Math.random() * 9000)}`;
+        const payload: Record<string, any> = {
           codice: codiceGenerato,
           denominazione: denominazione.trim(),
+          sigla: cleanSigla || null,
           indirizzo: indirizzo.trim() || 'Non specificato',
           committente: committente.trim() || 'N.D.',
           direttore_lavori: direttoreLavori.trim() || '',
@@ -43,17 +110,17 @@ export const ModalCantiere: React.FC<ModalCantiereProps> = ({ isOpen, onClose, o
           cse: cse.trim() || 'arch. Cavalleri Michele',
           status: status,
           imprese_ids: [],
+        };
+
+        const { error: insErr } = await supabase.from('cantieri').insert([payload]);
+        if (insErr && insErr.message.includes('sigla')) {
+          delete payload.sigla;
+          await supabase.from('cantieri').insert([payload]);
+        } else if (insErr) {
+          throw insErr;
         }
-      ]);
+      }
 
-      if (error) throw error;
-
-      setDenominazione('');
-      setIndirizzo('');
-      setCommittente('');
-      setDirettoreLavori('');
-      setProgettista('');
-      setStatus('in_corso');
       onSuccess();
       onClose();
     } catch (err: any) {
@@ -68,8 +135,10 @@ export const ModalCantiere: React.FC<ModalCantiereProps> = ({ isOpen, onClose, o
       <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl my-auto text-xs">
         <div className="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-800/40">
           <div className="flex items-center gap-2 text-amber-500">
-            <Building2 className="w-5 h-5" />
-            <h3 className="font-bold text-sm text-white">Anagrafica Nuovo Cantiere (D.Lgs. 81/08)</h3>
+            {cantiereToEdit ? <Edit3 className="w-5 h-5" /> : <Building2 className="w-5 h-5" />}
+            <h3 className="font-bold text-sm text-white">
+              {cantiereToEdit ? `Modifica Cantiere (${cantiereToEdit.nome})` : 'Anagrafica Nuovo Cantiere (D.Lgs. 81/08)'}
+            </h3>
           </div>
           <button type="button" onClick={onClose} className="text-slate-400 hover:text-white">
             <X className="w-5 h-5" />
@@ -87,6 +156,23 @@ export const ModalCantiere: React.FC<ModalCantiereProps> = ({ isOpen, onClose, o
               onChange={(e) => setDenominazione(e.target.value)}
               className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white focus:outline-none focus:border-amber-500"
             />
+          </div>
+
+          <div>
+            <label className="block font-semibold text-slate-300 mb-1 flex items-center justify-between">
+              <span>Sigla / Nome Breve (per archivio e verbali)</span>
+              <span className="text-[10px] text-slate-500 font-normal">Opzionale</span>
+            </label>
+            <input
+              type="text"
+              placeholder="es. Betulle (senza spazi, max 15 caratteri)"
+              value={sigla}
+              onChange={(e) => setSigla(e.target.value.replace(/\s+/g, '_'))}
+              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white font-mono focus:outline-none focus:border-amber-500"
+            />
+            <span className="text-[10px] text-slate-500 mt-0.5 block">
+              Utilizzata per cartelle e file (es. 20261128_{sigla || 'Cantiere'}_Verbale_CSE.pdf)
+            </span>
           </div>
 
           <div>
@@ -175,8 +261,8 @@ export const ModalCantiere: React.FC<ModalCantiereProps> = ({ isOpen, onClose, o
               disabled={loading}
               className="px-4 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg transition flex items-center gap-1.5"
             >
-              {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
-              <span>Salva Cantiere</span>
+              {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : cantiereToEdit ? <Edit3 className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+              <span>{cantiereToEdit ? 'Aggiorna Cantiere' : 'Salva Cantiere'}</span>
             </button>
           </div>
         </form>
