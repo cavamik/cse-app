@@ -337,10 +337,15 @@ export const ModalImpostazioniStudio: React.FC<ModalImpostazioniStudioProps> = (
       console.warn('Errore salvataggio cache locale:', localErr);
     }
 
-    // 2. Salva su Supabase (tollerante a colonne non ancora create)
+    // 2. Salva su Supabase (esclude le preferenze tema/palette che restano locali per singolo dispositivo)
     try {
-      const payload: Record<string, any> = { ...updatedSettings };
-      const { error } = await supabase.from('impostazioni_studio').upsert(payload);
+      const {
+        theme_mode: _tm,
+        theme_palette: _tp,
+        theme_custom_palette: _tcp,
+        ...remotePayload
+      } = updatedSettings;
+      const { error } = await supabase.from('impostazioni_studio').upsert(remotePayload);
       if (error) {
         console.warn('Avviso sincronizzazione Supabase (colonne remote da allineare):', error.message);
       }
