@@ -385,27 +385,37 @@ export const ThemePalettePicker: React.FC<ThemePalettePickerProps> = ({ mode }) 
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-[330px] sm:w-[400px] max-h-[82vh] overflow-y-auto p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl z-[60]">
-          <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-slate-800">
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
-                <Palette className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                Palette 5 Colori (Sfondo, Card &amp; Accenti)
-              </h4>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                Cambia sfondo, card e accenti dell'intera app · supporta link coolors.co
-              </p>
+        <>
+          {/* Sfondo oscurato cliccabile su mobile per chiudere comodamente */}
+          <div
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 bg-black/45 backdrop-blur-[1px] z-[59] sm:hidden"
+            aria-hidden="true"
+          />
+
+          <div className="fixed inset-x-3 top-[4.5rem] max-h-[calc(100dvh-5.5rem)] sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-[400px] sm:max-h-[82vh] overflow-y-auto overscroll-contain p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl z-[60]">
+            <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-slate-800">
+              <div className="min-w-0 pr-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <Palette className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <span className="truncate">Palette 5 Colori</span>
+                </h4>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  Cambia sfondo, card e accenti · supporta link coolors.co
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="text-sm text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+                aria-label="Chiudi selettore palette"
+              >
+                ✕
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer px-1.5 py-0.5"
-            >
-              ✕
-            </button>
+            {renderPaletteGrid()}
           </div>
-          {renderPaletteGrid()}
-        </div>
+        </>
       )}
     </div>
   );
