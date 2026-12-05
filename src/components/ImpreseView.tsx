@@ -303,8 +303,8 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
       {/* Header Pagina */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">Archivio Imprese & Lavoratori Autonomi</h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Archivio Imprese & Lavoratori Autonomi</h1>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Anagrafica completa con contatti email, telefono e associazione per singolo cantiere
           </p>
         </div>
@@ -319,7 +319,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
             setTelefono('');
             setIsModalAddOpen(true);
           }}
-          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer shadow-lg shadow-amber-500/20"
+          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition cursor-pointer shadow-md"
         >
           <Plus className="w-4 h-4 stroke-[3]" />
           <span>{cantiereSelezionato ? 'Nuovo Soggetto nel Cantiere' : 'Nuovo Soggetto in Archivio'}</span>
@@ -327,10 +327,10 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
       </div>
 
       {/* Barra Filtri: Cantiere e Ricerca */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1 min-w-0">
-          <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5 whitespace-nowrap">
-            <Building2 className="w-4 h-4 text-amber-500" />
+          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 whitespace-nowrap">
+            <Building2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
             Filtra per Cantiere:
           </label>
           <select
@@ -339,7 +339,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
               setSelectedCantiereFilter(e.target.value);
               setSelectedImpresa(null);
             }}
-            className="bg-slate-950 border border-slate-800 text-xs text-white rounded-lg px-3 py-2 focus:border-amber-500 focus:outline-none w-full sm:max-w-md cursor-pointer font-medium"
+            className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white rounded-lg px-3 py-2 focus:border-blue-600 focus:outline-none w-full sm:max-w-md cursor-pointer font-medium"
           >
             <option value="TUTTI">Tutti i cantieri (Archivio generale - {imprese.length} soggetti)</option>
             {cantieri.map(c => {
@@ -360,7 +360,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
               placeholder="Cerca per nome, P.IVA o email..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-blue-600"
             />
           </div>
         </div>
@@ -371,7 +371,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
             <button
               type="button"
               onClick={() => setIsModalAssociaOpen(true)}
-              className="px-3 py-1.5 bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-slate-950 font-bold rounded-lg border border-amber-500/30 text-xs flex items-center gap-1.5 transition cursor-pointer"
+              className="px-3 py-1.5 bg-blue-600/12 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white font-bold rounded-lg border border-blue-600/30 text-xs flex items-center gap-1.5 transition cursor-pointer"
               title="Associa un'impresa già registrata nell'archivio generale a questo cantiere"
             >
               <LinkIcon className="w-3.5 h-3.5" />
@@ -383,9 +383,9 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
 
       {/* Banner Cantiere Selezionato */}
       {cantiereSelezionato && (
-        <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-center justify-between text-xs text-amber-300">
+        <div className="p-3 bg-blue-600/10 border border-blue-600/25 rounded-xl flex items-center justify-between text-xs text-slate-800 dark:text-slate-200">
           <div className="flex items-center gap-2 truncate">
-            <Building2 className="w-4 h-4 text-amber-400 shrink-0" />
+            <Building2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
             <span className="truncate">
               Stai visualizzando le imprese associate al cantiere: <strong>{cantiereSelezionato.nome}</strong> ({impreseAssociate.length} soggetti)
             </span>
@@ -396,7 +396,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
               setSelectedCantiereFilter('TUTTI');
               setSelectedImpresa(null);
             }}
-            className="text-[11px] text-amber-400 hover:text-white underline cursor-pointer ml-2 shrink-0"
+            className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline cursor-pointer ml-2 shrink-0 font-semibold"
           >
             Mostra tutti i cantieri
           </button>
@@ -408,7 +408,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
         {/* Elenco a sinistra */}
         <div className="lg:col-span-1 space-y-2">
           {impreseVisualizzate.length === 0 ? (
-            <div className="p-6 bg-slate-900 border border-slate-800 rounded-xl text-center text-xs text-slate-400">
+            <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-center text-xs text-slate-500 dark:text-slate-400">
               {cantiereSelezionato
                 ? 'Nessun soggetto ancora assegnato a questo cantiere. Clicca "+ Associa dall\'Archivio" o creane uno nuovo.'
                 : 'Nessun soggetto trovato.'}
@@ -424,18 +424,20 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                   key={imp.id}
                   onClick={() => setSelectedImpresa(imp)}
                   className={`p-4 rounded-xl border transition cursor-pointer group ${
-                    isSelected ? 'bg-amber-500/10 border-amber-500 shadow-sm' : 'bg-slate-900 border-slate-800 hover:border-slate-700'
+                    isSelected
+                      ? 'bg-blue-600/10 border-blue-600 ring-1 ring-blue-600/20 shadow-sm'
+                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-blue-600/40 dark:hover:border-slate-700'
                   }`}
                 >
                   <div className="flex justify-between items-start gap-2">
-                    <h3 className="font-bold text-sm text-white group-hover:text-amber-400 transition truncate">
+                    <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition truncate">
                       {imp.ragione_sociale}
                     </h3>
                     <div className="flex items-center gap-1 shrink-0">
                       <span className={`text-[10px] px-2 py-0.5 rounded font-semibold uppercase ${
                         isLavAutonomo 
-                          ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' 
-                          : 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+                          ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30' 
+                          : 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30'
                       }`}>
                         {isLavAutonomo ? 'Lav. Autonomo' : 'Impresa'}
                       </span>
@@ -447,7 +449,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                           e.stopPropagation();
                           handleOpenEdit(imp);
                         }}
-                        className="p-1 rounded text-slate-400 hover:text-amber-400 hover:bg-amber-500/10 transition"
+                        className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/10 transition"
                       >
                         <Edit className="w-3.5 h-3.5" />
                       </button>
@@ -461,7 +463,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                             e.stopPropagation();
                             handleScollega(cantiereSelezionato, imp);
                           }}
-                          className="p-1 rounded text-slate-500 hover:text-amber-400 hover:bg-amber-500/10 transition"
+                          className="p-1 rounded text-slate-500 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-500/10 transition"
                         >
                           <Unlink className="w-3.5 h-3.5" />
                         </button>
@@ -474,7 +476,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                             onDeleteImpresa(imp.id);
                             if (selectedImpresa?.id === imp.id) setSelectedImpresa(null);
                           }}
-                          className="p-1 rounded text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                          className="p-1 rounded text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -483,13 +485,13 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                   </div>
 
                   {/* Info rapide (P.IVA, Email, Cantieri) */}
-                  <div className="mt-2 space-y-1 text-xs text-slate-400">
+                  <div className="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-400">
                     <div className="flex justify-between items-center">
                       <span>{imp.p_iva ? `P.IVA: ${imp.p_iva}` : 'P.IVA N.D.'}</span>
-                      <span className="text-amber-400 font-medium">{cantieriCount} cantieri</span>
+                      <span className="text-amber-700 dark:text-amber-400 font-semibold">{cantieriCount} cantieri</span>
                     </div>
                     {imp.email && (
-                      <div className="flex items-center gap-1.5 text-[11px] text-slate-400 truncate">
+                      <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 truncate">
                         <Mail className="w-3 h-3 text-slate-500 shrink-0" />
                         <span className="truncate">{imp.email}</span>
                       </div>
@@ -504,15 +506,15 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
         {/* Scheda dettaglio a destra */}
         <div className="lg:col-span-2">
           {selectedImpresa ? (
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-              <div className="border-b border-slate-800 pb-3 flex justify-between items-start">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-5 shadow-xs">
+              <div className="border-b border-slate-200 dark:border-slate-800 pb-3 flex justify-between items-start gap-3 flex-wrap">
                 <div>
-                  <span className="text-[11px] font-bold uppercase text-amber-500">
+                  <span className="text-[11px] font-bold uppercase text-blue-600 dark:text-blue-400">
                     {selectedImpresa.tipo === 'lavoratore_autonomo' ? 'Lavoratore Autonomo' : 'Impresa Esecutrice'}
                   </span>
-                  <h2 className="text-xl font-bold text-white mt-0.5">{selectedImpresa.ragione_sociale}</h2>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    Tipologia giuridica: <strong className="text-slate-200 capitalize">
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white mt-0.5">{selectedImpresa.ragione_sociale}</h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Tipologia giuridica: <strong className="text-slate-800 dark:text-slate-200 capitalize">
                       {selectedImpresa.tipo === 'lavoratore_autonomo' ? 'Lavoratore Autonomo' : 'Impresa'}
                     </strong>
                   </p>
@@ -523,7 +525,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleScollega(cantiereSelezionato, selectedImpresa)}
-                      className="p-2 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                      className="p-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                       title="Scollega dal cantiere attivo"
                     >
                       <Unlink className="w-3.5 h-3.5" />
@@ -534,7 +536,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleOpenEdit(selectedImpresa)}
-                    className="p-2 rounded-lg bg-slate-950 hover:bg-amber-500/20 text-slate-300 hover:text-amber-400 border border-slate-800 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                    className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 hover:bg-blue-600/15 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 border border-slate-200 dark:border-slate-800 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                   >
                     <Edit className="w-3.5 h-3.5" />
                     <span>Modifica Dati</span>
@@ -546,7 +548,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                       onDeleteImpresa(selectedImpresa.id);
                       setSelectedImpresa(null);
                     }}
-                    className="p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                    className="p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-400 border border-rose-500/30 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Elimina</span>
@@ -556,20 +558,20 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
 
               {/* Grid Dati Anagrafici (incluso Email) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800">
                   <span className="text-slate-500 block mb-0.5">P.IVA / C.F.</span>
-                  <span className="font-mono text-slate-200">{selectedImpresa.p_iva || 'N.D.'}</span>
+                  <span className="font-mono text-slate-800 dark:text-slate-200">{selectedImpresa.p_iva || 'N.D.'}</span>
                 </div>
 
-                <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800">
                   <span className="text-slate-500 block mb-0.5 flex items-center gap-1">
-                    <Mail className="w-3 h-3 text-amber-500" />
+                    <Mail className="w-3 h-3 text-blue-600 dark:text-blue-400" />
                     Email
                   </span>
                   {selectedImpresa.email ? (
                     <a 
                       href={`mailto:${selectedImpresa.email}`}
-                      className="text-amber-400 hover:underline font-medium truncate block"
+                      className="text-blue-600 dark:text-blue-400 hover:underline font-medium truncate block"
                       title={selectedImpresa.email}
                     >
                       {selectedImpresa.email}
@@ -579,23 +581,23 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                   )}
                 </div>
 
-                <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800">
                   <span className="text-slate-500 block mb-0.5 flex items-center gap-1">
-                    <UserCheck className="w-3 h-3 text-amber-500" />
+                    <UserCheck className="w-3 h-3 text-blue-600 dark:text-blue-400" />
                     Referente
                   </span>
-                  <span className="text-slate-200 font-medium truncate block">{selectedImpresa.referente || 'N.D.'}</span>
+                  <span className="text-slate-800 dark:text-slate-200 font-medium truncate block">{selectedImpresa.referente || 'N.D.'}</span>
                 </div>
 
-                <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800">
                   <span className="text-slate-500 block mb-0.5 flex items-center gap-1">
-                    <Phone className="w-3 h-3 text-amber-500" />
+                    <Phone className="w-3 h-3 text-blue-600 dark:text-blue-400" />
                     Telefono
                   </span>
                   {selectedImpresa.telefono ? (
                     <a 
                       href={`tel:${selectedImpresa.telefono}`}
-                      className="text-slate-200 hover:text-amber-400 font-medium truncate block"
+                      className="text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 font-medium truncate block"
                     >
                       {selectedImpresa.telefono}
                     </a>
@@ -608,34 +610,34 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
               {/* Sezione Cantieri in cui opera */}
               <div className="space-y-3 pt-2">
                 <div className="flex justify-between items-center">
-                  <h3 className="font-bold text-sm text-white flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-amber-500" />
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                    <Building2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     Cantieri in cui opera ({getCantieriImpresa(selectedImpresa).length})
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {getCantieriImpresa(selectedImpresa).map(c => (
-                    <div key={c.id} className="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-3 flex flex-col justify-between">
+                    <div key={c.id} className="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl space-y-3 flex flex-col justify-between">
                       <div>
                         <div className="flex justify-between items-start gap-2">
-                          <h4 className="font-bold text-white text-sm">{c.nome}</h4>
+                          <h4 className="font-bold text-slate-900 dark:text-white text-sm">{c.nome}</h4>
                           <button
                             type="button"
                             title={`Scollega da ${c.nome}`}
                             onClick={() => handleScollega(c, selectedImpresa)}
-                            className="p-1 rounded text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer"
+                            className="p-1 rounded text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer"
                           >
                             <Unlink className="w-3.5 h-3.5" />
                           </button>
                         </div>
-                        <p className="text-xs text-slate-400 mt-1">{c.indirizzo}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{c.indirizzo}</p>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => onOpenSopralluoghiCantiere(c.id)}
-                        className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-slate-950 font-bold text-xs rounded-lg transition border border-amber-500/30 cursor-pointer"
+                        className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-blue-600/12 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white font-bold text-xs rounded-lg transition border border-blue-600/25 cursor-pointer"
                       >
                         <FolderOpen className="w-4 h-4" />
                         <span>Apri Sopralluoghi Cantiere</span>
@@ -655,14 +657,14 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
               {(() => {
                 const verbaliCollegati = getVerbaliImpresa(selectedImpresa);
                 return (
-                  <div className="space-y-3 pt-4 border-t border-slate-800">
+                  <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
                     <div className="flex justify-between items-center">
-                      <h3 className="font-bold text-sm text-white flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-amber-500" />
+                      <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                        <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                         Verbali in cui è presente ({verbaliCollegati.length})
                       </h3>
                       {cantiereSelezionato && (
-                        <span className="text-[11px] text-amber-400 font-medium">
+                        <span className="text-[11px] text-blue-600 dark:text-blue-400 font-medium">
                           filtrati per {cantiereSelezionato.nome}
                         </span>
                       )}
@@ -679,40 +681,40 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                           return (
                             <div
                               key={v.id}
-                              className="p-3 bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition"
+                              className="p-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition"
                             >
                               <div className="flex items-start sm:items-center gap-3 min-w-0">
                                 {/* Badge Tipologia */}
                                 <span
                                   className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider shrink-0 flex items-center gap-1.5 ${
                                     isDL
-                                      ? 'bg-blue-500/10 text-blue-400 border border-blue-500/30'
+                                      ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30'
                                       : isRilievo
-                                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                                        : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
+                                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
+                                        : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30'
                                   }`}
                                 >
                                   {isDL ? (
                                     <>
-                                      <Compass className="w-3 h-3 text-blue-400" />
+                                      <Compass className="w-3 h-3" />
                                       DL
                                     </>
                                   ) : isRilievo ? (
                                     <>
-                                      <Camera className="w-3 h-3 text-emerald-400" />
+                                      <Camera className="w-3 h-3" />
                                       RILIEVO
                                     </>
                                   ) : (
                                     <>
-                                      <HardHat className="w-3 h-3 text-amber-400" />
+                                      <HardHat className="w-3 h-3" />
                                       CSE
                                     </>
                                   )}
                                 </span>
 
                                 <div className="min-w-0">
-                                  <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                                    <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-900 dark:text-white">
+                                    <Calendar className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
                                     <span>
                                       {v.data ? new Date(v.data).toLocaleDateString('it-IT') : 'Data non specificata'}
                                     </span>
@@ -722,7 +724,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                                       </span>
                                     )}
                                   </div>
-                                  <div className="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5 truncate">
+                                  <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5 truncate">
                                     <Building2 className="w-3 h-3 text-slate-500 shrink-0" />
                                     <span className="truncate">{cRef?.nome || 'Cantiere non specificato'}</span>
                                   </div>
@@ -735,10 +737,10 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => onPrintSopralluogo(v)}
-                                    className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs flex items-center gap-1.5 transition cursor-pointer"
+                                    className="p-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 text-xs flex items-center gap-1.5 transition cursor-pointer"
                                     title="Anteprima e Stampa PDF Verbale"
                                   >
-                                    <Printer className="w-3.5 h-3.5 text-amber-500" />
+                                    <Printer className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                                     <span className="hidden sm:inline text-[11px]">Anteprima PDF</span>
                                   </button>
                                 )}
@@ -747,7 +749,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => onEditSopralluogo(v)}
-                                    className="p-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-slate-950 font-bold border border-amber-500/30 text-xs flex items-center gap-1.5 transition cursor-pointer"
+                                    className="p-1.5 rounded-lg bg-blue-600/12 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white font-bold border border-blue-600/30 text-xs flex items-center gap-1.5 transition cursor-pointer"
                                     title="Modifica Verbale"
                                   >
                                     <Edit className="w-3.5 h-3.5" />
@@ -760,7 +762,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                         })}
                       </div>
                     ) : (
-                      <p className="text-xs text-slate-500 italic p-3 bg-slate-950/50 rounded-xl border border-slate-800/60">
+                      <p className="text-xs text-slate-500 italic p-3 bg-slate-50/80 dark:bg-slate-950/50 rounded-xl border border-slate-200 dark:border-slate-800/60">
                         Nessun verbale registrato per questa impresa{cantiereSelezionato ? ` nel cantiere "${cantiereSelezionato.nome}"` : ''}.
                       </p>
                     )}
@@ -769,7 +771,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
               })()}
             </div>
           ) : (
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-12 text-center text-slate-400 text-xs">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center text-slate-500 dark:text-slate-400 text-xs shadow-xs">
               Seleziona un'impresa o un lavoratore autonomo dall'elenco a sinistra per visualizzarne o modificarne i dettagli.
             </div>
           )}
@@ -778,26 +780,26 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
 
       {/* Modal Associa Impresa da Archivio Generale a Cantiere */}
       {isModalAssociaOpen && cantiereSelezionato && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg p-5 space-y-4 shadow-2xl">
-            <div className="flex justify-between items-center pb-2 border-b border-slate-800">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-5 space-y-4 shadow-2xl">
+            <div className="flex justify-between items-center pb-2 border-b border-slate-200 dark:border-slate-800">
               <div>
-                <h3 className="font-bold text-white text-sm">Associa Impresa dall'Archivio Generale</h3>
-                <p className="text-xs text-slate-400">
-                  Cantiere: <strong className="text-amber-400">{cantiereSelezionato.nome}</strong>
+                <h3 className="font-bold text-slate-900 dark:text-white text-sm">Associa Impresa dall'Archivio Generale</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Cantiere: <strong className="text-blue-600 dark:text-blue-400">{cantiereSelezionato.nome}</strong>
                 </p>
               </div>
               <button 
                 type="button" 
                 onClick={() => setIsModalAssociaOpen(false)} 
-                className="text-slate-400 hover:text-white"
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {impreseDisponibiliDaAssociare.length === 0 ? (
-              <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 text-center text-xs text-slate-400">
+              <div className="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
                 Tutte le imprese dell'archivio generale risultano già associate a questo cantiere.
               </div>
             ) : (
@@ -805,11 +807,11 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                 {impreseDisponibiliDaAssociare.map(imp => (
                   <div
                     key={imp.id}
-                    className="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between gap-3 hover:border-amber-500/50 transition"
+                    className="p-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between gap-3 hover:border-blue-600/50 transition"
                   >
                     <div className="min-w-0">
-                      <div className="font-semibold text-white text-xs truncate">{imp.ragione_sociale}</div>
-                      <div className="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
+                      <div className="font-semibold text-slate-900 dark:text-white text-xs truncate">{imp.ragione_sociale}</div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-2 mt-0.5">
                         <span>{imp.p_iva ? `P.IVA ${imp.p_iva}` : 'P.IVA N.D.'}</span>
                         {imp.email && <span className="truncate">&bull; {imp.email}</span>}
                       </div>
@@ -818,7 +820,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                       type="button"
                       disabled={loading}
                       onClick={() => handleAssociaImpresaEsistente(imp.id)}
-                      className="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-lg transition cursor-pointer shrink-0 disabled:opacity-50"
+                      className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-lg transition cursor-pointer shrink-0 disabled:opacity-50"
                     >
                       + Associa
                     </button>
@@ -827,11 +829,11 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
               </div>
             )}
 
-            <div className="flex justify-end pt-2 border-t border-slate-800">
+            <div className="flex justify-end pt-2 border-t border-slate-200 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => setIsModalAssociaOpen(false)}
-                className="px-4 py-2 text-xs text-slate-400 hover:text-white cursor-pointer"
+                className="px-4 py-2 text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 Chiudi
               </button>
@@ -842,15 +844,15 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
 
       {/* Modale Creazione / Modifica */}
       {(isModalAddOpen || isModalEditOpen) && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-5 space-y-3.5 shadow-2xl">
-            <div className="flex justify-between items-center pb-2 border-b border-slate-800">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-5 space-y-3.5 shadow-2xl">
+            <div className="flex justify-between items-center pb-2 border-b border-slate-200 dark:border-slate-800">
               <div>
-                <h3 className="font-bold text-white text-sm">
+                <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                   {isModalEditOpen ? 'Modifica Anagrafica Soggetto' : 'Nuovo Soggetto in Archivio'}
                 </h3>
                 {cantiereSelezionato && !isModalEditOpen && (
-                  <p className="text-[11px] text-amber-400 mt-0.5">
+                  <p className="text-[11px] text-blue-600 dark:text-blue-400 mt-0.5">
                     Verrà associato automaticamente a: {cantiereSelezionato.nome}
                   </p>
                 )}
@@ -861,7 +863,7 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                   setIsModalAddOpen(false);
                   setIsModalEditOpen(false);
                 }} 
-                className="text-slate-400 hover:text-white"
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -869,28 +871,28 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
 
             <form onSubmit={isModalEditOpen ? handleAggiornaImpresa : handleCreaImpresa} className="space-y-3.5 text-xs">
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Ragione Sociale / Nominativo *</label>
+                <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Ragione Sociale / Nominativo *</label>
                 <input
                   type="text"
                   required
                   placeholder="es. Edilizia Moderna S.r.l. oppure Mario Rossi"
                   value={ragioneSociale}
                   onChange={(e) => setRagioneSociale(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
                 />
               </div>
 
               {/* Scelta Tipologia Giuridica */}
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Tipologia Giuridica *</label>
+                <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Tipologia Giuridica *</label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setTipo('impresa')}
                     className={`py-2 px-3 rounded-lg border font-bold transition text-xs cursor-pointer ${
                       tipo === 'impresa'
-                        ? 'bg-amber-500 text-slate-950 border-amber-500'
-                        : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700'
+                        ? 'bg-blue-600 text-white border-blue-600'
+                        : 'bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
                     🏢 Impresa
@@ -901,8 +903,8 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                     onClick={() => setTipo('lavoratore_autonomo')}
                     className={`py-2 px-3 rounded-lg border font-bold transition text-xs cursor-pointer ${
                       tipo === 'lavoratore_autonomo'
-                        ? 'bg-amber-500 text-slate-950 border-amber-500'
-                        : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700'
+                        ? 'bg-blue-600 text-white border-blue-600'
+                        : 'bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                     }`}
                   >
                     👤 Lavoratore Autonomo
@@ -912,19 +914,19 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Partita IVA / Codice Fiscale</label>
+                  <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Partita IVA / Codice Fiscale</label>
                   <input
                     type="text"
                     placeholder="Partita IVA o C.F."
                     value={pIva}
                     onChange={(e) => setPIva(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white focus:outline-none focus:border-amber-500 font-mono"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600 font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1 flex items-center gap-1">
-                    <Mail className="w-3 h-3 text-amber-500" />
+                  <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1 flex items-center gap-1">
+                    <Mail className="w-3 h-3 text-blue-600 dark:text-blue-400" />
                     Email (opzionale)
                   </label>
                   <input
@@ -932,49 +934,49 @@ export const ImpreseView: React.FC<ImpreseViewProps> = ({
                     placeholder="es. info@impresa.it"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Referente / Preposto</label>
+                  <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Referente / Preposto</label>
                   <input
                     type="text"
                     placeholder="Nome referente"
                     value={referente}
                     onChange={(e) => setReferente(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Telefono / Recapito</label>
+                  <label className="block text-slate-700 dark:text-slate-300 font-semibold mb-1">Telefono / Recapito</label>
                   <input
                     type="text"
                     placeholder="Cellulare"
                     value={telefono}
                     onChange={(e) => setTelefono(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white focus:outline-none focus:border-amber-500 font-mono"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600 font-mono"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
+              <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button 
                   type="button" 
                   onClick={() => {
                     setIsModalAddOpen(false);
                     setIsModalEditOpen(false);
                   }} 
-                  className="px-3 py-1.5 text-xs text-slate-400 hover:text-white cursor-pointer"
+                  className="px-3 py-1.5 text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
                   Annulla
                 </button>
                 <button 
                   type="submit" 
                   disabled={loading} 
-                  className="px-4 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-lg cursor-pointer disabled:opacity-50"
+                  className="px-4 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-lg cursor-pointer disabled:opacity-50"
                 >
                   {loading ? 'Salvataggio...' : (isModalEditOpen ? 'Salva Modifiche' : 'Salva in Archivio')}
                 </button>

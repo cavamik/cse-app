@@ -1,60 +1,21 @@
 @import "tailwindcss";
 
+/* Abilita dark: basato sulla classe .dark su <html> (Tailwind CSS v4) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --color-ink: #14202b;
-  --color-muted: #5c6b7a;
-  --color-paper: #f3efe6;
-  --color-card: #fffdf8;
-  --color-line: #e4dccf;
-  --color-amber: #e6a317;
-  --color-amber-deep: #8a5a00;
-  --color-pine: #1d6b45;
-  --color-pine-soft: #e7f5ee;
-  --color-danger: #9f2d22;
-  --color-danger-soft: #fdeceb;
 }
 
-@utility field {
-  width: 100%;
-  border-radius: 0.85rem;
-  border: 1px solid var(--color-line);
-  background: #fff;
-  padding: 0.8rem 0.95rem;
-  font-size: 1rem;
-  line-height: 1.45;
-  color: var(--color-ink);
-  outline: none;
-
-  &::placeholder {
-    color: color-mix(in srgb, var(--color-muted) 85%, white);
-  }
-
-  &:focus {
-    border-color: var(--color-amber);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-amber) 35%, transparent);
-  }
-}
-
-@utility field-select {
-  appearance: none;
-  padding-right: 2.6rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2314202b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.85rem center;
-  background-size: 1rem;
-}
-
-html {
-  color-scheme: light;
-}
-
+/* Regole globali armonizzate alle palette a 5 colori tono su tono */
+html,
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--app-page-bg, #dedbd2);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
@@ -71,6 +32,51 @@ select {
 button,
 label {
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Protegge il testo bianco nitido sui bottoni primari scuri anche quando --color-white è tinto per le card */
+.text-white {
+  color: #ffffff !important;
+}
+
+/* Protegge i fogli A4 stampabili/esportabili: sempre bianco puro e testi neutri indipendentemente dal tema */
+.print-sheet-a4 {
+  --color-white: #ffffff;
+  background-color: #ffffff !important;
+  color: #171717 !important;
+}
+
+html.dark select {
+  color-scheme: dark;
+}
+
+html.dark select option {
+  background-color: var(--app-select-bg-dark, #262c2e) !important;
+  color: #f8fafc !important;
+  padding: 8px 12px;
+}
+
+html:not(.dark) select {
+  color-scheme: light;
+}
+
+/* Scrollbar sottili ed eleganti tono su tono */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-slate-400) 50%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-slate-500) 75%, transparent);
 }
 
 @media print {

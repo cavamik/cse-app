@@ -79,6 +79,15 @@ export interface ImpostazioniStudioCache {
   dropbox_app_key?: string | null;
   dropbox_access_token?: string | null;
   dropbox_user_email?: string | null;
+  theme_mode?: 'light' | 'dark' | null;
+  theme_palette?: 'earthy_tones' | 'nordic_mist' | 'salvia_sabbia' | 'personalizzata' | null;
+  theme_custom_palette?: {
+    pageBg: string;
+    cardBg: string;
+    accent: string;
+    highlight: string;
+    ink: string;
+  } | null;
   updated_at?: string | null;
 }
 

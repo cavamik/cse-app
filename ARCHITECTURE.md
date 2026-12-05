@@ -191,6 +191,9 @@ ALTER TABLE impostazioni_studio ADD COLUMN IF NOT EXISTS cloud_folder text;
 | `spazio_dopo_logo_mm` | `numeric` | Spazio vuoto dopo il logo principale (Pag. 1) in mm |
 | `logo_secondario_url` | `text` | URL logo secondario / leggero per le pagine successive (> 1) |
 | `spazio_dopo_logo_secondario_mm` | `numeric` | Spazio vuoto dopo il logo secondario (Pag. > 1) in mm |
+| `theme_mode` | `text` | Modalità interfaccia (`'light'` di default o `'dark'`) |
+| `theme_palette` | `text` | ID palette selezionata (`'earthy_tones'`, `'nordic_mist'`, `'salvia_sabbia'`, `'personalizzata'`) |
+| `theme_custom_palette` | `jsonb` | Oggetto a 5 colori HEX `{ pageBg, cardBg, accent, highlight, ink }` per la palette personalizzata |
 
 ---
 

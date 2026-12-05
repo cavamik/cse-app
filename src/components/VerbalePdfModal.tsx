@@ -1014,61 +1014,61 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
       `}</style>
 
       {/* ANTEPRIMA A MONITOR A SCHERMO INTERO */}
-      <div className="fixed inset-0 bg-slate-950/95 z-[9999] flex flex-col items-center overflow-y-auto print-modal-wrapper">
+      <div className="fixed inset-0 bg-slate-100/95 dark:bg-slate-950/95 z-[9999] flex flex-col items-center overflow-y-auto print-modal-wrapper">
         
         {/* BARRA DEGLI STRUMENTI (Nascosta in stampa) */}
-        <header className="sticky top-0 left-0 right-0 z-[10000] w-full bg-slate-900 border-b border-slate-800 shadow-xl px-3 sm:px-4 py-2 print-hidden backdrop-blur-md">
+        <header className="sticky top-0 left-0 right-0 z-[10000] w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-md px-3 sm:px-4 py-2 print-hidden backdrop-blur-md">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5 text-xs">
             
             {/* Controlli Personalizzazione Margini e Foto */}
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               {/* MARGINI FOGLIO A4 */}
-              <div className="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800 text-slate-300 text-xs">
-                <span className="font-bold text-amber-400 text-xs">Margini:</span>
+              <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs">
+                <span className="font-bold text-blue-600 dark:text-blue-400 text-xs">Margini:</span>
                 <label className="flex items-center gap-1" title="Margine Superiore">
-                  <span className="text-slate-400 text-xs font-semibold">Sup:</span>
+                  <span className="text-slate-500 dark:text-slate-400 text-xs font-semibold">Sup:</span>
                   <input
                     type="number"
                     min="0"
                     max="30"
                     value={marginTopMm}
                     onChange={handleMarginTopChange}
-                    className="w-12 bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-center text-white font-mono text-xs focus:border-amber-400 focus:outline-none"
+                    className="w-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-1.5 py-1 text-center text-slate-900 dark:text-white font-mono text-xs focus:border-blue-600 focus:outline-none"
                   />
                 </label>
                 <label className="flex items-center gap-1" title="Margine Inferiore">
-                  <span className="text-slate-400 text-xs font-semibold">Inf:</span>
+                  <span className="text-slate-500 dark:text-slate-400 text-xs font-semibold">Inf:</span>
                   <input
                     type="number"
                     min="0"
                     max="35"
                     value={marginBottomMm}
                     onChange={handleMarginBottomChange}
-                    className="w-12 bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-center text-white font-mono text-xs focus:border-amber-400 focus:outline-none"
+                    className="w-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-1.5 py-1 text-center text-slate-900 dark:text-white font-mono text-xs focus:border-blue-600 focus:outline-none"
                   />
                 </label>
                 <label className="flex items-center gap-1" title="Margine Laterale">
-                  <span className="text-slate-400 text-xs font-semibold">Lat:</span>
+                  <span className="text-slate-500 dark:text-slate-400 text-xs font-semibold">Lat:</span>
                   <input
                     type="number"
                     min="0"
                     max="30"
                     value={marginLateralMm}
                     onChange={handleMarginLateralChange}
-                    className="w-12 bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-center text-white font-mono text-xs focus:border-amber-400 focus:outline-none"
+                    className="w-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-1.5 py-1 text-center text-slate-900 dark:text-white font-mono text-xs focus:border-blue-600 focus:outline-none"
                   />
                 </label>
                 <span className="text-slate-500 text-[11px]">mm</span>
               </div>
 
               {/* ALTEZZA FOTO */}
-              <div className="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800 text-slate-300 text-xs">
-                <Sliders className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="text-slate-400 text-xs font-semibold">H.Foto:</span>
+              <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs">
+                <Sliders className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span className="text-slate-500 dark:text-slate-400 text-xs font-semibold">H.Foto:</span>
                 <select
                   value={fotoHeightCm}
                   onChange={handleFotoHeightChange}
-                  className="bg-slate-900 text-white font-bold text-xs px-2 py-1 rounded border border-slate-700 cursor-pointer focus:border-amber-400 focus:outline-none"
+                  className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold text-xs px-2 py-1 rounded border border-slate-200 dark:border-slate-700 cursor-pointer focus:border-blue-600 focus:outline-none"
                 >
                   <option value="4">4 cm</option>
                   <option value="5">5 cm</option>
@@ -1080,11 +1080,11 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
             {/* Controlli Zoom Schermo & Azioni di Stampa */}
             <div className="flex items-center gap-2 self-end md:self-auto shrink-0">
               {/* Controlli Zoom */}
-              <div className="flex items-center gap-1 bg-slate-950 px-2 py-1.5 rounded-lg border border-slate-800 text-slate-300">
+              <div className="flex items-center gap-1 bg-slate-50 dark:bg-slate-950 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
                 <button
                   type="button"
                   onClick={() => setZoomScale(prev => Math.max(0.3, Number((prev - 0.1).toFixed(2))))}
-                  className="p-1.5 hover:text-white hover:bg-slate-800 rounded transition cursor-pointer"
+                  className="p-1.5 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded transition cursor-pointer"
                   title="Rimpicciolisci zoom"
                 >
                   <ZoomOut className="w-4 h-4" />
@@ -1094,8 +1094,8 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                   onClick={() => setZoomScale(autoFitScale)}
                   className={`px-2.5 py-1 text-xs rounded transition font-semibold cursor-pointer ${
                     Math.abs(zoomScale - autoFitScale) < 0.05
-                      ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                      : 'hover:text-white hover:bg-slate-800 text-slate-300'
+                      ? 'bg-blue-600 text-white'
+                      : 'hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                   }`}
                   title="Adatta larghezza foglio allo schermo"
                 >
@@ -1106,8 +1106,8 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                   onClick={() => setZoomScale(1.0)}
                   className={`px-2.5 py-1 text-xs rounded transition font-semibold cursor-pointer ${
                     Math.abs(zoomScale - 1.0) < 0.05
-                      ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                      : 'hover:text-white hover:bg-slate-800 text-slate-300'
+                      ? 'bg-blue-600 text-white'
+                      : 'hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                   }`}
                   title="Dimensione reale 100%"
                 >
@@ -1116,12 +1116,12 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setZoomScale(prev => Math.min(1.8, Number((prev + 0.1).toFixed(2))))}
-                  className="p-1.5 hover:text-white hover:bg-slate-800 rounded transition cursor-pointer"
+                  className="p-1.5 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded transition cursor-pointer"
                   title="Ingrandisci zoom"
                 >
                   <ZoomIn className="w-4 h-4" />
                 </button>
-                <span className="text-xs text-slate-400 font-mono w-10 text-right hidden xs:inline-block">
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono w-10 text-right hidden xs:inline-block">
                   {Math.round(zoomScale * 100)}%
                 </span>
               </div>
@@ -1131,7 +1131,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                 type="button"
                 onClick={handleUploadCloud}
                 disabled={uploadingCloud}
-                className="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold rounded-xl flex items-center gap-1.5 shadow-lg shadow-blue-500/20 transition cursor-pointer text-xs"
+                className="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold rounded-xl flex items-center gap-1.5 shadow-md transition cursor-pointer text-xs"
                 title={
                   studioSettings?.cloud_provider === 'dropbox'
                     ? 'Salva il verbale su Dropbox nella cartella del cantiere'
@@ -1141,7 +1141,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                 {uploadingCloud ? (
                   <Loader2 className="w-4 h-4 animate-spin text-white" />
                 ) : (
-                  <Cloud className="w-4 h-4 text-blue-200" />
+                  <Cloud className="w-4 h-4 text-white" />
                 )}
                 <span className="hidden sm:inline">
                   {studioSettings?.cloud_provider === 'dropbox' ? 'Carica su Dropbox' : 'Carica su Drive'}
@@ -1155,7 +1155,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
               <button
                 type="button"
                 onClick={handlePrint}
-                className="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl flex items-center gap-1.5 shadow-lg transition cursor-pointer text-xs"
+                className="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl flex items-center gap-1.5 shadow-md transition cursor-pointer text-xs"
                 title="Apre la finestra di stampa con i fogli A4 separati e salva in PDF"
               >
                 <Printer className="w-4 h-4" />
@@ -1167,7 +1167,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 sm:p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-xl transition cursor-pointer"
+                className="p-1.5 sm:p-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl transition cursor-pointer border border-slate-200 dark:border-slate-700"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1190,16 +1190,16 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
             <div
               className={`p-3.5 rounded-2xl shadow-2xl border flex items-start justify-between gap-3 text-xs ${
                 cloudToast.type === 'success'
-                  ? 'bg-slate-900 border-emerald-500/50 text-white'
+                  ? 'bg-white dark:bg-slate-900 border-emerald-500/50 text-slate-900 dark:text-white'
                   : cloudToast.type === 'warning'
-                  ? 'bg-slate-900 border-amber-500/50 text-white'
-                  : 'bg-slate-900 border-rose-500/50 text-white'
+                  ? 'bg-white dark:bg-slate-900 border-amber-500/50 text-slate-900 dark:text-white'
+                  : 'bg-white dark:bg-slate-900 border-rose-500/50 text-slate-900 dark:text-white'
               }`}
             >
               <div className="flex items-start gap-2.5">
-                {cloudToast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />}
-                {cloudToast.type === 'warning' && <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />}
-                {cloudToast.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />}
+                {cloudToast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />}
+                {cloudToast.type === 'warning' && <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />}
+                {cloudToast.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />}
                 <div className="space-y-1">
                   <p className="font-semibold">{cloudToast.text}</p>
                   {cloudToast.link && (
@@ -1207,7 +1207,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                       href={cloudToast.link}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 font-bold underline"
+                      className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline font-bold"
                     >
                       <span>Visualizza file su Drive</span>
                       <ExternalLink className="w-3 h-3" />
@@ -1221,7 +1221,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                         onClose();
                         onOpenSettings();
                       }}
-                      className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-bold underline pt-1 cursor-pointer"
+                      className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline font-bold pt-1 cursor-pointer"
                     >
                       <Settings className="w-3.5 h-3.5" />
                       <span>Apri Impostazioni Studio</span>
@@ -1232,7 +1232,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
               <button
                 type="button"
                 onClick={() => setCloudToast(null)}
-                className="text-slate-400 hover:text-white p-0.5 cursor-pointer"
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-0.5 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1253,9 +1253,9 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
             >
               {/* BADGE NUMERO DI PAGINA SOPRA IL FOGLIO A MONITOR */}
               <div 
-                className="w-full flex justify-between items-center mb-1.5 px-1 text-slate-400 text-xs font-mono print-hidden select-none"
+                className="w-full flex justify-between items-center mb-1.5 px-1 text-slate-600 dark:text-slate-400 text-xs font-mono print-hidden select-none"
               >
-                <span className="font-semibold text-slate-300">Foglio {pageIdx + 1} di {activePages.length}</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-300">Foglio {pageIdx + 1} di {activePages.length}</span>
                 <span className="text-[11px] text-slate-500">Formato A4 (210 &times; 297 mm)</span>
               </div>
 
@@ -1266,7 +1266,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                   height: `${1123 * zoomScale}px`,
                   overflow: 'hidden',
                 }}
-                className="sheet-outer-crop relative shadow-2xl rounded-sm"
+                className="sheet-outer-crop relative shadow-2xl rounded-sm ring-1 ring-black/10"
               >
                 <div
                   style={{
@@ -1278,8 +1278,9 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                     paddingRight: `${marginLateralMm}mm`,
                     transform: `scale(${zoomScale})`,
                     transformOrigin: 'top left',
+                    backgroundColor: '#ffffff',
                   }}
-                  className="print-sheet-a4 bg-white text-neutral-900 text-[10pt] leading-normal font-sans relative"
+                  className="print-sheet-a4 bg-[#ffffff] text-neutral-900 text-[10pt] leading-normal font-sans relative"
                 >
                   {/* LOGO SECONDARIO NELLE PAGINE SUCCESSIVE (PAGINA > 1) */}
                   {pageIdx > 0 && logoSecondarioUrl && (
@@ -1356,26 +1357,26 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
 
         {/* Modale di Conferma Sovrascrittura */}
         {overwriteDialog && (
-          <div className="fixed inset-0 z-[20000] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-slate-900 border border-amber-500/40 rounded-2xl p-5 max-w-md w-full shadow-2xl text-left space-y-4 animate-in zoom-in-95">
-              <div className="flex items-center gap-3 text-amber-400">
-                <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 shrink-0">
+          <div className="fixed inset-0 z-[20000] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="bg-white dark:bg-slate-900 border border-amber-500/40 rounded-2xl p-5 max-w-md w-full shadow-2xl text-left space-y-4 animate-in zoom-in-95">
+              <div className="flex items-center gap-3 text-amber-600 dark:text-amber-400">
+                <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/25 shrink-0">
                   <AlertCircle className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base text-white">Verbale già presente</h3>
-                  <p className="text-xs text-slate-400">
+                  <h3 className="font-bold text-base text-slate-900 dark:text-white">Verbale già presente</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Controllo archivio su {overwriteDialog.provider === 'dropbox' ? 'Dropbox' : 'Google Drive'}
                   </p>
                 </div>
               </div>
 
-              <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono break-all space-y-1">
+              <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-mono break-all space-y-1">
                 <span className="text-slate-500 text-[10px] uppercase font-sans font-bold block">Percorso file archivio:</span>
-                <span className="text-amber-300">{overwriteDialog.fullPath}</span>
+                <span className="text-amber-700 dark:text-amber-300">{overwriteDialog.fullPath}</span>
               </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                 Il file <strong>{overwriteDialog.filename}</strong> esiste già nella cartella di destinazione. Desideri <strong>sovrascriverlo</strong> con la versione attuale aggiornata?
               </p>
 
@@ -1386,7 +1387,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                     overwriteDialog.resolve(false);
                     setOverwriteDialog(null);
                   }}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold cursor-pointer transition"
+                  className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold cursor-pointer transition"
                 >
                   Annulla
                 </button>
@@ -1396,7 +1397,7 @@ export const VerbalePdfModal: React.FC<VerbalePdfModalProps> = ({
                     overwriteDialog.resolve(true);
                     setOverwriteDialog(null);
                   }}
-                  className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold cursor-pointer transition shadow-lg shadow-amber-500/20"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold cursor-pointer transition shadow-md"
                 >
                   Sovrascrivi File
                 </button>

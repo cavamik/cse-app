@@ -52,15 +52,15 @@ const StagedPhotoThumbnail: React.FC<StagedPhotoThumbnailProps> = ({ file, onRem
   }, [file]);
 
   return (
-    <div className="relative group w-20 h-20 rounded-xl overflow-hidden border border-amber-500/50 bg-slate-950 flex flex-col justify-end shadow">
+    <div className="relative group w-20 h-20 rounded-xl overflow-hidden border border-blue-600/50 bg-slate-100 dark:bg-slate-950 flex flex-col justify-end shadow">
       {previewUrl ? (
-        <img src={previewUrl} alt="Nuova foto" className="w-full h-full object-cover opacity-80" />
+        <img src={previewUrl} alt="Nuova foto" className="w-full h-full object-cover opacity-90" />
       ) : (
-        <div className="w-full h-full flex items-center justify-center bg-slate-900 text-[10px] text-slate-500">
+        <div className="w-full h-full flex items-center justify-center bg-slate-100 dark:bg-slate-900 text-[10px] text-slate-500">
           Caricamento...
         </div>
       )}
-      <span className="absolute bottom-0 inset-x-0 bg-amber-500 text-slate-950 text-[10px] font-bold text-center">Nuova</span>
+      <span className="absolute bottom-0 inset-x-0 bg-blue-600 text-white text-[10px] font-bold text-center">Nuova</span>
       <button
         type="button"
         title="Rimuovi"
@@ -1159,29 +1159,29 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl my-auto text-sm relative">
+      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl my-auto text-sm relative overflow-hidden">
           
           {/* Header Modale */}
-          <div className="p-4 sm:p-5 border-b border-slate-800 flex justify-between items-center bg-slate-950/70 sticky top-0 z-10">
+          <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/90 dark:bg-slate-950/70 sticky top-0 z-10">
             <div className="flex items-center gap-3">
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
                 tipoVerbale === 'DL' 
-                  ? 'bg-blue-500/10 border-blue-500/20 text-blue-400' 
+                  ? 'bg-indigo-500/15 border-indigo-500/30 text-indigo-700 dark:text-indigo-300' 
                   : tipoVerbale === 'RILIEVO'
-                    ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
-                    : 'bg-amber-500/10 border-amber-500/20 text-amber-500'
+                    ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
+                    : 'bg-amber-500/15 border-amber-500/30 text-amber-700 dark:text-amber-300'
               }`}>
                 {tipoVerbale === 'DL' ? <Compass className="w-5 h-5" /> : tipoVerbale === 'RILIEVO' ? <Camera className="w-5 h-5" /> : <ClipboardCheck className="w-5 h-5" />}
               </div>
               <div>
-                <h2 className="font-bold text-white text-base sm:text-lg">
+                <h2 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg">
                   {isEditMode 
                     ? `Modifica ${tipoVerbale === 'DL' ? 'Verbale Direzione Lavori' : tipoVerbale === 'RILIEVO' ? 'Sopralluogo/Rilievo' : 'Verbale Sopralluogo CSE'}` 
                     : `Nuovo ${tipoVerbale === 'DL' ? 'Verbale Direzione Lavori (DL)' : tipoVerbale === 'RILIEVO' ? 'Sopralluogo/Rilievo' : 'Verbale di Sopralluogo CSE'}`}
                 </h2>
-                <p className="text-xs text-slate-400">
-                  {tipoVerbale === 'DL' ? 'Direzione dei Lavori & Avanzamento Opere' : tipoVerbale === 'RILIEVO' ? 'Rilievo Fotografico & Misure di Cantiere' : 'Arch. Michele Cavalleri &bull; Coordinamento Sicurezza D.Lgs. 81/08'}
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {tipoVerbale === 'DL' ? 'Direzione dei Lavori & Avanzamento Opere' : tipoVerbale === 'RILIEVO' ? 'Rilievo Fotografico & Misure di Cantiere' : 'Coordinamento Sicurezza D.Lgs. 81/08'}
                 </p>
               </div>
             </div>
@@ -1190,20 +1190,20 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
               <button
                 type="button"
                 onClick={() => setViewMode(prev => prev === 'steps' ? 'all' : 'steps')}
-                className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-medium rounded-xl border border-slate-700 flex items-center gap-1.5 shadow-sm transition cursor-pointer text-xs"
+                className="px-3 py-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 shadow-xs transition cursor-pointer text-xs"
                 title={viewMode === 'steps' ? "Passa a vista completa continua (tutte le sezioni a scorrimento)" : "Passa a compilazione guidata a step"}
               >
-                <ListOrdered className="w-4 h-4 text-slate-400" />
+                <ListOrdered className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 <span className="hidden sm:inline">{viewMode === 'steps' ? 'Vista continua' : 'A Step'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleOpenPreview}
-                className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold rounded-xl border border-amber-500/30 flex items-center gap-1.5 shadow-sm transition cursor-pointer text-xs"
+                className="px-3.5 py-2 bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 font-bold rounded-xl border border-amber-500/35 flex items-center gap-1.5 shadow-xs transition cursor-pointer text-xs"
                 title="Vedi l'anteprima del verbale impaginato prima di salvare"
               >
-                <Eye className="w-4 h-4 text-amber-400" />
+                <Eye className="w-4 h-4 text-amber-700 dark:text-amber-400" />
                 <span>Anteprima PDF</span>
               </button>
 
@@ -1213,7 +1213,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   revokePreviewBlobUrls();
                   onClose();
                 }} 
-                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                className="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1222,7 +1222,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
 
           {/* Barra Stepper di Navigazione (visibile in modalità a step) */}
           {viewMode === 'steps' && (
-            <div className="bg-slate-950/95 border-b border-slate-800 px-2.5 sm:px-4 py-2 shrink-0 sticky top-[73px] z-10">
+            <div className="bg-slate-50 dark:bg-slate-950/95 border-b border-slate-200 dark:border-slate-800 px-2.5 sm:px-4 py-2 shrink-0 sticky top-[73px] z-10">
               <div 
                 ref={stepperContainerRef}
                 onWheel={(e) => {
@@ -1230,7 +1230,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                     e.currentTarget.scrollLeft += e.deltaY;
                   }
                 }}
-                className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-thin [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-slate-900/50 [&::-webkit-scrollbar-thumb]:bg-slate-700/80 [&::-webkit-scrollbar-thumb]:rounded-full [scrollbar-color:#334155_transparent]"
+                className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0"
               >
                 {currentStepsList.map((step) => {
                   const isActive = currentStep === step.id;
@@ -1247,25 +1247,25 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       className={`flex-1 min-w-[90px] sm:min-w-0 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer border ${
                         isActive
                           ? tipoVerbale === 'DL'
-                            ? 'bg-blue-500/20 text-blue-300 border-blue-500/50 shadow-sm'
+                            ? 'bg-indigo-500/15 text-indigo-800 dark:text-indigo-200 border-indigo-500/50 shadow-xs'
                             : tipoVerbale === 'RILIEVO'
-                              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-sm'
-                              : 'bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-sm'
+                              ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border-emerald-500/50 shadow-xs'
+                              : 'bg-amber-500/15 text-amber-800 dark:text-amber-200 border-amber-500/50 shadow-xs'
                           : isPast
-                            ? 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700'
-                            : 'bg-transparent text-slate-500 border-transparent hover:text-slate-400 hover:bg-slate-900/50'
+                            ? 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                            : 'bg-transparent text-slate-500 border-transparent hover:text-slate-700 dark:hover:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-900/50'
                       }`}
                     >
                       <span className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${
                         isActive
                           ? tipoVerbale === 'DL'
-                            ? 'bg-blue-500 text-slate-950'
+                            ? 'bg-indigo-600 text-white'
                             : tipoVerbale === 'RILIEVO'
-                              ? 'bg-emerald-500 text-slate-950'
-                              : 'bg-amber-500 text-slate-950'
+                              ? 'bg-emerald-600 text-white'
+                              : 'bg-amber-600 text-white'
                           : isPast
-                            ? 'bg-slate-800 text-slate-300'
-                            : 'bg-slate-900 text-slate-500'
+                            ? 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                            : 'bg-slate-200/70 dark:bg-slate-900 text-slate-500'
                       }`}>
                         {step.id}
                       </span>
@@ -1278,16 +1278,16 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-6 overflow-y-auto flex-1 text-slate-200">
+          <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-6 overflow-y-auto flex-1 text-slate-800 dark:text-slate-200">
             
             {/* STEP 1: SELETTORE TIPOLOGIA & DATI GENERALI (CANTIERE, DATA, ORA) */}
             {(viewMode === 'all' || currentStep === 1) && (
               <div className="space-y-6">
                 {/* SELETTORE TIPOLOGIA ATTO (CSE | DL | RILIEVO) */}
-            <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+            <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 space-y-2.5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <label className="font-bold uppercase tracking-wider text-slate-300 text-xs flex items-center gap-1.5">
-                  <Layers className="w-4 h-4 text-amber-500" />
+                <label className="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 text-xs flex items-center gap-1.5">
+                  <Layers className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   Ruolo / Tipologia Verbale:
                 </label>
                 {isEditMode && (
@@ -1296,22 +1296,22 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsTipoUnlocked(true)}
-                        className="text-[11px] text-amber-400 hover:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 py-1 rounded-lg border border-amber-500/30 font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                        className="text-[11px] text-amber-800 dark:text-amber-300 bg-amber-500/15 hover:bg-amber-500/25 px-2.5 py-1 rounded-lg border border-amber-500/35 font-semibold flex items-center gap-1.5 transition cursor-pointer"
                         title="Clicca per sbloccare la tipologia e passare a DL, CSE o Rilievo"
                       >
-                        <Lock className="w-3.5 h-3.5 text-amber-400" />
+                        <Lock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
                         <span>Sblocca tipologia</span>
                       </button>
                     ) : (
-                      <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg">
-                        <span className="text-[11px] text-emerald-400 font-semibold flex items-center gap-1.5">
-                          <Unlock className="w-3.5 h-3.5 text-emerald-400" />
+                      <div className="flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-lg">
+                        <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-1.5">
+                          <Unlock className="w-3.5 h-3.5" />
                           <span>Tipologia sbloccata</span>
                         </span>
                         <button
                           type="button"
                           onClick={() => setIsTipoUnlocked(false)}
-                          className="text-[11px] text-slate-400 hover:text-slate-200 underline cursor-pointer ml-1"
+                          className="text-[11px] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 underline cursor-pointer ml-1"
                           title="Riblocca la tipologia per evitare cambi accidentali"
                         >
                           Riblocca
@@ -1323,8 +1323,8 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
               </div>
 
               {isEditMode && isTipoUnlocked && (
-                <div className="p-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-xs text-emerald-300 flex items-center gap-2 animate-in fade-in duration-200">
-                  <Unlock className="w-4 h-4 text-emerald-400 shrink-0" />
+                <div className="p-2.5 bg-emerald-500/15 border border-emerald-500/25 rounded-xl text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2 animate-in fade-in duration-200">
+                  <Unlock className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                   <span>
                     <strong>Cambio tipologia abilitato:</strong> puoi selezionare un nuovo ruolo per questo verbale. I dati delle altre sezioni non verranno cancellati e resteranno conservati.
                   </span>
@@ -1342,16 +1342,16 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                     isEditMode && !isTipoUnlocked ? 'cursor-not-allowed opacity-75' : 'cursor-pointer'
                   } ${
                     tipoVerbale === 'CSE'
-                      ? 'bg-amber-500/15 border-amber-500 text-white shadow-sm shadow-amber-500/10'
-                      : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                      ? 'bg-amber-500/15 border-amber-600 text-slate-900 dark:text-white shadow-xs'
+                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
-                  <div className={`p-2 rounded-lg shrink-0 ${tipoVerbale === 'CSE' ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-400'}`}>
+                  <div className={`p-2 rounded-lg shrink-0 ${tipoVerbale === 'CSE' ? 'bg-amber-600 text-white font-bold' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`}>
                     <HardHat className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="font-bold text-xs uppercase tracking-wide">CSE - Sicurezza</div>
-                    <p className="text-[11px] text-slate-400 mt-0.5 leading-tight">Coordinamento, apprestamenti & prescrizioni (D.Lgs. 81/08)</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Coordinamento, apprestamenti & prescrizioni (D.Lgs. 81/08)</p>
                   </div>
                 </button>
 
@@ -1365,16 +1365,16 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                     isEditMode && !isTipoUnlocked ? 'cursor-not-allowed opacity-75' : 'cursor-pointer'
                   } ${
                     tipoVerbale === 'DL'
-                      ? 'bg-blue-500/15 border-blue-500 text-white shadow-sm shadow-blue-500/10'
-                      : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                      ? 'bg-indigo-500/15 border-indigo-600 text-slate-900 dark:text-white shadow-xs'
+                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
-                  <div className={`p-2 rounded-lg shrink-0 ${tipoVerbale === 'DL' ? 'bg-blue-500 text-white font-bold' : 'bg-slate-800 text-slate-400'}`}>
+                  <div className={`p-2 rounded-lg shrink-0 ${tipoVerbale === 'DL' ? 'bg-indigo-600 text-white font-bold' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`}>
                     <Compass className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="font-bold text-xs uppercase tracking-wide">Direzione Lavori (DL)</div>
-                    <p className="text-[11px] text-slate-400 mt-0.5 leading-tight">Avanzamento opere, meteo, maestranze & Ordini di Servizio</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Avanzamento opere, meteo, maestranze & Ordini di Servizio</p>
                   </div>
                 </button>
 
@@ -1388,16 +1388,16 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                     isEditMode && !isTipoUnlocked ? 'cursor-not-allowed opacity-75' : 'cursor-pointer'
                   } ${
                     tipoVerbale === 'RILIEVO'
-                      ? 'bg-emerald-500/15 border-emerald-500 text-white shadow-sm shadow-emerald-500/10'
-                      : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                      ? 'bg-emerald-500/15 border-emerald-600 text-slate-900 dark:text-white shadow-xs'
+                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
-                  <div className={`p-2 rounded-lg shrink-0 ${tipoVerbale === 'RILIEVO' ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-slate-800 text-slate-400'}`}>
+                  <div className={`p-2 rounded-lg shrink-0 ${tipoVerbale === 'RILIEVO' ? 'bg-emerald-600 text-white font-bold' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`}>
                     <Camera className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="font-bold text-xs uppercase tracking-wide">Sopralluogo / Rilievo</div>
-                    <p className="text-[11px] text-slate-400 mt-0.5 leading-tight">Fascicolo fotografico per ambiente, quote e misure dimensionali</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Fascicolo fotografico per ambiente, quote e misure dimensionali</p>
                   </div>
                 </button>
               </div>
@@ -1406,7 +1406,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
             {/* Cantiere, Data e Ora */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block font-semibold text-slate-300 text-xs mb-1">Cantiere *</label>
+                <label className="block font-semibold text-slate-700 dark:text-slate-300 text-xs mb-1">Cantiere *</label>
                 <select
                   required
                   value={cantiereId}
@@ -1423,7 +1423,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       });
                     }
                   }}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-100 focus:border-amber-500 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none"
                 >
                   <option value="">-- Seleziona Cantiere --</option>
                   {cantieri.map(c => (
@@ -1433,38 +1433,38 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-300 text-xs mb-1">Data *</label>
+                <label className="block font-semibold text-slate-700 dark:text-slate-300 text-xs mb-1">Data *</label>
                 <input
                   type="date"
                   required
                   value={dataSopralluogo}
                   onChange={(e) => setDataSopralluogo(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-100 focus:border-amber-500 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-300 text-xs mb-1 flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-amber-500" /> Ora Incontro
+                <label className="block font-semibold text-slate-700 dark:text-slate-300 text-xs mb-1 flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" /> Ora Incontro
                 </label>
                 <input
                   type="time"
                   value={oraSopralluogo}
                   onChange={(e) => setOraSopralluogo(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-100 focus:border-amber-500 focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none"
                 />
               </div>
             </div>
 
             {/* SEZIONE CONDIZIONI METEO (SPECIFICA PER DL) */}
             {tipoVerbale === 'DL' && (
-              <div className="bg-slate-950/60 border border-blue-500/30 rounded-xl p-4 space-y-3">
+              <div className="bg-slate-50 dark:bg-slate-950/60 border border-indigo-500/30 rounded-xl p-4 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                  <label className="font-bold uppercase tracking-wider text-blue-400 text-xs flex items-center gap-1.5">
-                    <CloudSun className="w-4 h-4 text-blue-400" />
+                  <label className="font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 text-xs flex items-center gap-1.5">
+                    <CloudSun className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                     Condizioni Meteo & Operatività Cantiere
                   </label>
-                  <span className="text-xs text-slate-400">Accertamento climatico per il giornale dei lavori</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">Accertamento climatico per il giornale dei lavori</span>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
@@ -1481,8 +1481,8 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       onClick={() => setCondizioniMeteo(m)}
                       className={`text-xs px-2.5 py-1.5 rounded-lg border transition cursor-pointer ${
                         condizioniMeteo.startsWith(m.split(' - ')[0])
-                          ? 'bg-blue-500/20 text-blue-300 border-blue-500/50 font-semibold'
-                          : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200'
+                          ? 'bg-indigo-600 text-white border-indigo-600 font-semibold'
+                          : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-slate-200'
                       }`}
                     >
                       {m.split(' - ')[0]}
@@ -1495,7 +1495,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   placeholder="Note meteo specifiche (es. Temperatura 14°C, asciutto, terreno praticabile)..."
                   value={condizioniMeteo}
                   onChange={(e) => setCondizioniMeteo(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-100 focus:border-blue-500 focus:outline-none"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-indigo-500 focus:outline-none"
                 />
               </div>
             )}
@@ -1507,12 +1507,12 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
               <div className="space-y-6">
                 {/* NOTE GENERALI / FINALITÀ (SPECIFICA PER RILIEVO) */}
                 {tipoVerbale === 'RILIEVO' && (
-                  <div className="bg-slate-950/60 border border-emerald-500/30 rounded-xl p-4 space-y-2.5">
-                    <label className="font-bold uppercase tracking-wider text-emerald-400 text-xs flex items-center gap-1.5">
-                      <Camera className="w-4 h-4 text-emerald-400" />
+                  <div className="bg-slate-50 dark:bg-slate-950/60 border border-emerald-500/30 rounded-xl p-4 space-y-2.5">
+                    <label className="font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 text-xs flex items-center gap-1.5">
+                      <Camera className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       Note Generali & Finalità del Rilievo Tecnico
                     </label>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       Specifica la finalità (es. Stato di consistenza, SAL contabilità, accertamento difformità, rilievo strutturale/impiantistico).
                     </p>
                     <textarea
@@ -1520,16 +1520,16 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       placeholder="Inserisci le premesse tecniche del rilievo, gli strumenti di misura impiegati..."
                       value={noteTecniche}
                       onChange={(e) => setNoteTecniche(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-800 rounded-lg p-3 text-sm text-slate-100 focus:border-emerald-500 focus:outline-none leading-relaxed"
+                      className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-sm text-slate-900 dark:text-slate-100 focus:border-emerald-600 focus:outline-none leading-relaxed"
                     />
                   </div>
                 )}
 
             {/* SOGGETTI CONVENUTI */}
-            <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-4">
+            <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-4">
               <div>
-                <label className="font-bold uppercase tracking-wider text-slate-300 text-xs flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-amber-500" />
+                <label className="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 text-xs flex items-center gap-1.5">
+                  <Users className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   Soggetti Convenuti e Presenti {tipoVerbale === 'RILIEVO' ? 'al Sopralluogo' : 'alla Riunione'}
                 </label>
                 <span className="text-xs text-slate-500">
@@ -1538,10 +1538,10 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
               </div>
 
               {/* Figure Principali (Committente, DL, Progettista, CSE) */}
-              <div className="space-y-2.5 border-b border-slate-800 pb-4">
+              <div className="space-y-2.5 border-b border-slate-200 dark:border-slate-800 pb-4">
                 {/* 1. Committente */}
                 <div className="flex items-center gap-2.5">
-                  <label className="flex items-center gap-2 w-44 text-slate-300 cursor-pointer select-none text-xs">
+                  <label className="flex items-center gap-2 w-44 text-slate-700 dark:text-slate-300 cursor-pointer select-none text-xs">
                     <input
                       type="checkbox"
                       checked={presenze.committente?.presente || false}
@@ -1549,7 +1549,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         ...p,
                         committente: { presente: e.target.checked, nome: p.committente?.nome || '' }
                       }))}
-                      className="accent-amber-500 rounded w-4 h-4 cursor-pointer"
+                      className="accent-blue-600 rounded w-4 h-4 cursor-pointer"
                     />
                     <span className="font-bold">1. Committente</span>
                   </label>
@@ -1561,13 +1561,13 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       ...p,
                       committente: { presente: p.committente?.presente || false, nome: e.target.value }
                     }))}
-                    className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm text-white"
+                    className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-sm text-slate-900 dark:text-white"
                   />
                 </div>
 
                 {/* 2. Direttore Lavori */}
                 <div className="flex items-center gap-2.5">
-                  <label className="flex items-center gap-2 w-44 text-slate-300 cursor-pointer select-none text-xs">
+                  <label className="flex items-center gap-2 w-44 text-slate-700 dark:text-slate-300 cursor-pointer select-none text-xs">
                     <input
                       type="checkbox"
                       checked={presenze.dl?.presente || false}
@@ -1575,7 +1575,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         ...p,
                         dl: { presente: e.target.checked, nome: p.dl?.nome || '' }
                       }))}
-                      className="accent-amber-500 rounded w-4 h-4 cursor-pointer"
+                      className="accent-blue-600 rounded w-4 h-4 cursor-pointer"
                     />
                     <span className="font-bold">2. DL (Dir. Lavori)</span>
                   </label>
@@ -1587,13 +1587,13 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       ...p,
                       dl: { presente: p.dl?.presente || false, nome: e.target.value }
                     }))}
-                    className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm text-white"
+                    className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-sm text-slate-900 dark:text-white"
                   />
                 </div>
 
                 {/* 3. Progettista */}
                 <div className="flex items-center gap-2.5">
-                  <label className="flex items-center gap-2 w-44 text-slate-300 cursor-pointer select-none text-xs">
+                  <label className="flex items-center gap-2 w-44 text-slate-700 dark:text-slate-300 cursor-pointer select-none text-xs">
                     <input
                       type="checkbox"
                       checked={presenze.progettista?.presente || false}
@@ -1601,7 +1601,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         ...p,
                         progettista: { presente: e.target.checked, nome: p.progettista?.nome || '' }
                       }))}
-                      className="accent-amber-500 rounded w-4 h-4 cursor-pointer"
+                      className="accent-blue-600 rounded w-4 h-4 cursor-pointer"
                     />
                     <span className="font-bold">3. Progettista</span>
                   </label>
@@ -1613,13 +1613,13 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       ...p,
                       progettista: { presente: p.progettista?.presente || false, nome: e.target.value }
                     }))}
-                    className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm text-white"
+                    className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-sm text-slate-900 dark:text-white"
                   />
                 </div>
 
                 {/* 4. CSE */}
                 <div className="flex items-center gap-2.5">
-                  <label className="flex items-center gap-2 w-44 text-slate-300 cursor-pointer select-none text-xs">
+                  <label className="flex items-center gap-2 w-44 text-slate-700 dark:text-slate-300 cursor-pointer select-none text-xs">
                     <input
                       type="checkbox"
                       checked={presenze.cse?.presente ?? true}
@@ -1627,9 +1627,9 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         ...p,
                         cse: { presente: e.target.checked, nome: p.cse?.nome || 'arch. Cavalleri Michele' }
                       }))}
-                      className="accent-amber-500 rounded w-4 h-4 cursor-pointer"
+                      className="accent-blue-600 rounded w-4 h-4 cursor-pointer"
                     />
-                    <span className="font-bold text-amber-400">4. CSE</span>
+                    <span className="font-bold text-amber-700 dark:text-amber-400">4. CSE</span>
                   </label>
                   <input
                     type="text"
@@ -1638,7 +1638,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       ...p,
                       cse: { presente: true, nome: e.target.value }
                     }))}
-                    className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm text-white font-medium"
+                    className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-sm text-slate-900 dark:text-white font-medium"
                   />
                 </div>
               </div>
@@ -1647,17 +1647,17 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
               {tipoVerbale !== 'RILIEVO' && (
                 <div className="space-y-3 pt-1">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <span className="font-bold text-slate-200 text-xs uppercase tracking-wider">
+                    <span className="font-bold text-slate-800 dark:text-slate-200 text-xs uppercase tracking-wider">
                       5. Imprese ed Esecutori Presenti Oggi ({impresePresentiLista.length})
                     </span>
-                    <span className="text-[11px] text-slate-400">
-                      Scegli <strong className="text-amber-400">Appalto</strong> o <strong className="text-amber-400">Subappalto</strong> per ciascuna e ordina con le frecce
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                      Scegli <strong className="text-amber-700 dark:text-amber-400">Appalto</strong> o <strong className="text-amber-700 dark:text-amber-400">Subappalto</strong> per ciascuna e ordina con le frecce
                     </span>
                   </div>
 
                 {/* ELENCO DELLE IMPRESE PRESENTI */}
                 {impresePresentiLista.length === 0 ? (
-                  <div className="p-3.5 bg-slate-900/40 border border-dashed border-slate-800 rounded-xl text-center text-xs text-slate-500">
+                  <div className="p-3.5 bg-white/60 dark:bg-slate-900/40 border border-dashed border-slate-300 dark:border-slate-800 rounded-xl text-center text-xs text-slate-500">
                     Nessuna impresa ancora inclusa tra i presenti. Spunta una delle imprese sotto o aggiungine una.
                   </div>
                 ) : (
@@ -1665,7 +1665,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                     {impresePresentiLista.map((item, idx) => (
                       <div 
                         key={item.nome}
-                        className="p-2.5 bg-slate-900 border border-amber-500/40 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm hover:border-amber-500 transition"
+                        className="p-2.5 bg-white dark:bg-slate-900 border border-blue-600/35 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-xs hover:border-blue-600 transition"
                       >
                         <div className="flex items-center gap-2.5 flex-1 min-w-0">
                           {/* Frecce Su/Giù */}
@@ -1675,7 +1675,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                               title="Sposta su"
                               disabled={idx === 0}
                               onClick={() => moveImpresaPresente(idx, 'up')}
-                              className="p-1 rounded text-slate-400 hover:text-amber-400 hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
+                              className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
                             >
                               <ArrowUp className="w-3.5 h-3.5" />
                             </button>
@@ -1684,7 +1684,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                               title="Sposta giù"
                               disabled={idx === impresePresentiLista.length - 1}
                               onClick={() => moveImpresaPresente(idx, 'down')}
-                              className="p-1 rounded text-slate-400 hover:text-amber-400 hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
+                              className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
                             >
                               <ArrowDown className="w-3.5 h-3.5" />
                             </button>
@@ -1694,14 +1694,14 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                           {/* Crocetta Spuntata + Nome + Badge Giuridico */}
                           <div 
                             onClick={() => rimuoviImpresaPresente(item.nome)}
-                            className="flex items-center gap-2 cursor-pointer select-none text-slate-100 hover:text-amber-300 font-semibold text-xs sm:text-sm min-w-0 truncate"
+                            className="flex items-center gap-2 cursor-pointer select-none text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-300 font-semibold text-xs sm:text-sm min-w-0 truncate"
                           >
-                            <CheckSquare className="w-4 h-4 text-emerald-400 shrink-0" />
+                            <CheckSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             <span className="truncate">{item.nome}</span>
                             <span className={`text-[10px] px-1.5 py-0.5 rounded uppercase font-bold shrink-0 ${
                               item.tipo === 'lavoratore_autonomo'
-                                ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
-                                : 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+                                ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30'
+                                : 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30'
                             }`}>
                               {item.tipo === 'lavoratore_autonomo' ? 'L.A.' : 'Impresa'}
                             </span>
@@ -1711,15 +1711,15 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         {/* SELETTORE RUOLO NEL CANTIERE (APPALTO / SUBAPPALTO) + OPERAI SE DL */}
                         <div className="flex items-center gap-2 self-end sm:self-auto shrink-0 flex-wrap">
                           {tipoVerbale === 'DL' && (
-                            <div className="flex items-center gap-1.5 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs">
-                              <span className="text-slate-400 text-[11px]">Operai:</span>
+                            <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs">
+                              <span className="text-slate-500 dark:text-slate-400 text-[11px]">Operai:</span>
                               <input
                                 type="number"
                                 min="0"
                                 placeholder="N°"
                                 value={item.operai_presenti ?? ''}
                                 onChange={(e) => updateOperaiImpresa(item.nome, e.target.value ? Number(e.target.value) : undefined)}
-                                className="w-12 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-center text-white font-mono text-xs focus:outline-none focus:border-blue-400"
+                                className="w-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-1.5 py-0.5 text-center text-slate-900 dark:text-white font-mono text-xs focus:outline-none focus:border-indigo-500"
                               />
                             </div>
                           )}
@@ -1727,7 +1727,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                           <select
                             value={item.ruolo_cantiere}
                             onChange={(e) => updateRuoloCantiere(item.nome, e.target.value as RuoloCantiere)}
-                            className="bg-slate-950 border border-slate-700 text-amber-400 font-bold text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-500 cursor-pointer"
+                            className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-amber-700 dark:text-amber-400 font-bold text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-600 cursor-pointer"
                           >
                             <option value="appalto">Appalto</option>
                             <option value="subappalto">Subappalto</option>
@@ -1737,7 +1737,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                             type="button"
                             title="Rimuovi dal verbale"
                             onClick={() => rimuoviImpresaPresente(item.nome)}
-                            className="p-1.5 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition cursor-pointer"
+                            className="p-1.5 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1750,7 +1750,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                 {/* ALTRE IMPRESE DEL CANTIERE NON ANCORA SPUNTATE */}
                 {altreImpreseDelCantiere.length > 0 && (
                   <div className="pt-2">
-                    <span className="text-[11px] font-semibold text-slate-400 block mb-1.5">
+                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mb-1.5">
                       Altre imprese registrate in questo cantiere (clicca la casella per includerle):
                     </span>
                     <div className="space-y-1">
@@ -1758,16 +1758,16 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         <div
                           key={imp.id}
                           onClick={() => aggiungiImpresaPresente(imp.ragione_sociale, 'appalto')}
-                          className="p-2 bg-slate-900/60 border border-slate-800/80 rounded-lg flex items-center justify-between text-xs text-slate-300 hover:text-white hover:bg-slate-800/50 cursor-pointer transition select-none"
+                          className="p-2 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 rounded-lg flex items-center justify-between text-xs text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/50 cursor-pointer transition select-none"
                         >
                           <div className="flex items-center gap-2">
-                            <Square className="w-4 h-4 text-slate-500" />
+                            <Square className="w-4 h-4 text-slate-400 dark:text-slate-500" />
                             <span>{imp.ragione_sociale}</span>
                             <span className="text-[10px] text-slate-500 uppercase">
                               ({imp.tipo === 'lavoratore_autonomo' ? 'L.A.' : 'Impresa'})
                             </span>
                           </div>
-                          <span className="text-[11px] text-amber-400/80 font-medium">+ Includi</span>
+                          <span className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">+ Includi</span>
                         </div>
                       ))}
                     </div>
@@ -1775,7 +1775,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                 )}
 
                 {/* ASSOCIA DA ARCHIVIO O CREA NUOVA */}
-                <div className="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                   <select
                     value=""
                     onChange={(e) => {
@@ -1783,7 +1783,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         handleAssociaImpresaDallArchivio(e.target.value);
                       }
                     }}
-                    className="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-amber-500 focus:outline-none cursor-pointer"
+                    className="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:border-blue-600 focus:outline-none cursor-pointer"
                   >
                     <option value="">+ Associa impresa dall'archivio al cantiere...</option>
                     {altreImpreseArchivioGenerale.map(imp => (
@@ -1796,7 +1796,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   <button
                     type="button"
                     onClick={() => setMostraAddImpresa(!mostraAddImpresa)}
-                    className="px-3 py-1.5 bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-slate-950 font-bold rounded-lg border border-amber-500/30 transition cursor-pointer text-xs flex items-center justify-center gap-1 shrink-0"
+                    className="px-3 py-1.5 bg-blue-600/12 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white font-bold rounded-lg border border-blue-600/30 transition cursor-pointer text-xs flex items-center justify-center gap-1 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Nuovo Soggetto</span>
@@ -1805,28 +1805,28 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
 
                 {/* Form nuovo soggetto */}
                 {mostraAddImpresa && (
-                  <div className="p-3 bg-slate-900 border border-amber-500/30 rounded-xl space-y-2 mt-1">
-                    <span className="text-slate-300 font-bold text-xs block">Inserisci nuovo soggetto (verrà associato al cantiere):</span>
+                  <div className="p-3 bg-white dark:bg-slate-900 border border-blue-600/30 rounded-xl space-y-2 mt-1">
+                    <span className="text-slate-700 dark:text-slate-300 font-bold text-xs block">Inserisci nuovo soggetto (verrà associato al cantiere):</span>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <input
                         type="text"
                         placeholder="Ragione Sociale o Nominativo..."
                         value={nuovaImpresaNome}
                         onChange={(e) => setNuovaImpresaNome(e.target.value)}
-                        className="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white"
+                        className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                       />
                       <input
                         type="email"
                         placeholder="Email (opzionale)..."
                         value={nuovaEmail}
                         onChange={(e) => setNuovaEmail(e.target.value)}
-                        className="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white"
+                        className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white"
                       />
                       <div className="flex gap-2">
                         <select
                           value={nuovoTipo}
                           onChange={(e) => setNuovoTipo(e.target.value as TipoSoggetto)}
-                          className="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white flex-1"
+                          className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1.5 text-xs text-slate-900 dark:text-white flex-1"
                         >
                           <option value="impresa">Impresa</option>
                           <option value="lavoratore_autonomo">Lavoratore Autonomo</option>
@@ -1834,7 +1834,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         <button
                           type="button"
                           onClick={handleVerificaECreaNuovaImpresa}
-                          className="px-3.5 py-1.5 bg-amber-500 text-slate-950 font-bold rounded-lg cursor-pointer text-xs shrink-0"
+                          className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg cursor-pointer text-xs shrink-0"
                         >
                           Salva e Includi
                         </button>
@@ -1848,10 +1848,10 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
 
           {/* FASI DI LAVORO (NON RICHIESTO PER RILIEVO) */}
           {tipoVerbale !== 'RILIEVO' && (
-            <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
-              <div className="flex justify-between items-center">
+            <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+              <div className="flex justify-between items-center gap-2 flex-wrap">
                 <div>
-                  <label className="font-bold uppercase tracking-wider text-slate-300 text-xs block">
+                  <label className="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 text-xs block">
                     Fasi di Lavoro in Svolgimento alla Data Odierna
                   </label>
                   <span className="text-xs text-slate-500">I nuovi inserimenti compaiono in cima. Usa le frecce per riordinare.</span>
@@ -1859,7 +1859,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                 <button
                   type="button"
                   onClick={addFaseLavoro}
-                  className="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1 cursor-pointer bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/20 text-xs"
+                  className="text-blue-700 dark:text-blue-300 hover:bg-blue-600 hover:text-white font-semibold flex items-center gap-1 cursor-pointer bg-blue-600/12 px-3 py-1.5 rounded-lg border border-blue-600/25 text-xs transition"
                 >
                   <Plus className="w-3.5 h-3.5" /> + Aggiungi Lavorazione
                 </button>
@@ -1867,14 +1867,14 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
 
               <div className="space-y-2.5">
                 {fasiLavoro.map((fase, idx) => (
-                  <div key={fase.id} className="p-3 bg-slate-900 border border-slate-800 rounded-xl flex flex-col sm:flex-row gap-2.5 items-center">
+                  <div key={fase.id} className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col sm:flex-row gap-2.5 items-center">
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         type="button"
                         title="Sposta su"
                         disabled={idx === 0}
                         onClick={() => moveFaseLavoro(idx, 'up')}
-                        className="p-1.5 rounded text-slate-400 hover:text-amber-400 hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
+                        className="p-1.5 rounded text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowUp className="w-4 h-4" />
                       </button>
@@ -1883,7 +1883,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         title="Sposta giù"
                         disabled={idx === fasiLavoro.length - 1}
                         onClick={() => moveFaseLavoro(idx, 'down')}
-                        className="p-1.5 rounded text-slate-400 hover:text-amber-400 hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
+                        className="p-1.5 rounded text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowDown className="w-4 h-4" />
                       </button>
@@ -1895,13 +1895,13 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       placeholder="Descrizione lavorazione in corso (opzionale)..."
                       value={fase.descrizione}
                       onChange={(e) => updateFaseLavoro(fase.id, 'descrizione', e.target.value)}
-                      className="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm sm:text-base text-white focus:border-amber-500 focus:outline-none w-full"
+                      className="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-sm sm:text-base text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none w-full"
                     />
                     
                     <select
                       value={fase.impresa || ''}
                       onChange={(e) => updateFaseLavoro(fase.id, 'impresa', e.target.value)}
-                      className="w-full sm:w-60 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:border-amber-500 focus:outline-none"
+                      className="w-full sm:w-60 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-800 dark:text-slate-200 focus:border-blue-600 focus:outline-none"
                     >
                       <option value="">-- Seleziona Soggetto --</option>
                       {impreseAssociateAlCantiere.map(imp => (
@@ -1922,7 +1922,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       <button
                         type="button"
                         onClick={() => removeFaseLavoro(fase.id)}
-                        className="text-slate-500 hover:text-rose-400 p-1.5 cursor-pointer shrink-0"
+                        className="text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 p-1.5 cursor-pointer shrink-0"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -1937,20 +1937,20 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
 
             {/* STEP 3 (CSE): DISPOSITIVI E APPRESTAMENTI */}
             {tipoVerbale === 'CSE' && (viewMode === 'all' || currentStep === 3) && (
-              <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
-                <div className="flex justify-between items-center">
+              <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+                <div className="flex justify-between items-center gap-2 flex-wrap">
                   <div>
-                    <span className="font-bold uppercase tracking-wider text-slate-300 text-xs flex items-center gap-1.5">
-                      <CheckSquare className="w-4 h-4 text-amber-500" />
+                    <span className="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 text-xs flex items-center gap-1.5">
+                      <CheckSquare className="w-4 h-4 text-amber-600 dark:text-amber-500" />
                       Verifica ai Dispositivi e Apprestamenti
                     </span>
-                    <p className="text-slate-400 text-xs">Seleziona i dispositivi controllati e inserisci le relative note</p>
+                    <p className="text-slate-500 dark:text-slate-400 text-xs">Seleziona i dispositivi controllati e inserisci le relative note</p>
                   </div>
 
                   <button
                     type="button"
                     onClick={addAltroDispositivo}
-                    className="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1 cursor-pointer text-xs"
+                    className="text-blue-700 dark:text-blue-300 hover:underline font-semibold flex items-center gap-1 cursor-pointer text-xs"
                   >
                     <Plus className="w-3.5 h-3.5" /> + Aggiungi ALTRO
                   </button>
@@ -1960,16 +1960,16 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   {dispositivi.map((disp, idx) => {
                     const isCustom = !DISPOSITIVI_PREDEFINITI.includes(disp.nome);
                     return (
-                      <div key={disp.id || idx} className="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-2">
+                      <div key={disp.id || idx} className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2">
                         <div className="flex justify-between items-center">
                           <div 
                             onClick={() => toggleDispositivo(idx)}
-                            className="flex items-center gap-2.5 cursor-pointer select-none text-slate-200 hover:text-white font-medium text-sm"
+                            className="flex items-center gap-2.5 cursor-pointer select-none text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-medium text-sm"
                           >
                             {disp.selezionato ? (
-                              <CheckSquare className="w-4 h-4 text-emerald-400" />
+                              <CheckSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                             ) : (
-                              <Square className="w-4 h-4 text-slate-500" />
+                              <Square className="w-4 h-4 text-slate-400 dark:text-slate-500" />
                             )}
 
                             {isCustom ? (
@@ -1979,10 +1979,10 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                                 value={disp.nome}
                                 onClick={(e) => e.stopPropagation()}
                                 onChange={(e) => updateNomeDispositivo(idx, e.target.value)}
-                                className="bg-slate-950 border border-slate-800 rounded px-2.5 py-1 text-amber-400 font-bold text-xs"
+                                className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded px-2.5 py-1 text-amber-700 dark:text-amber-400 font-bold text-xs"
                               />
                             ) : (
-                              <span className={disp.selezionato ? 'text-amber-400 font-bold' : ''}>
+                              <span className={disp.selezionato ? 'text-amber-700 dark:text-amber-400 font-bold' : ''}>
                                 {disp.nome}
                               </span>
                             )}
@@ -1992,7 +1992,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                             <button
                               type="button"
                               onClick={() => removeDispositivoCustom(idx)}
-                              className="text-slate-500 hover:text-rose-400 p-1 cursor-pointer"
+                              className="text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 p-1 cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -2005,7 +2005,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                             placeholder={`Note e verifiche per ${disp.nome.toLowerCase()}...`}
                             value={disp.note || ''}
                             onChange={(e) => updateNotaDispositivo(idx, e.target.value)}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-500"
+                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600"
                           />
                         )}
                       </div>
@@ -2018,7 +2018,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
             {/* STEP 4 (CSE): ARGOMENTI DISCUSSI */}
             {tipoVerbale === 'CSE' && (viewMode === 'all' || currentStep === 4) && (
               <div className="space-y-1.5">
-                <label className="block font-semibold text-slate-200 text-xs sm:text-sm">
+                <label className="block font-semibold text-slate-800 dark:text-slate-200 text-xs sm:text-sm">
                   Nel Corso della Riunione Sono Stati Discussi i Seguenti Argomenti:
                 </label>
                 <textarea
@@ -2026,19 +2026,19 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   value={argomentiDiscussi}
                   onChange={(e) => setArgomentiDiscussi(e.target.value)}
                   placeholder="Inserisci dettagliatamente gli argomenti trattati, le interferenze concordate, prescrizioni PSC..."
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-sm sm:text-base leading-relaxed text-slate-100 placeholder-slate-500 focus:border-amber-500 focus:outline-none shadow-inner"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 text-sm sm:text-base leading-relaxed text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-blue-600 focus:outline-none shadow-inner"
                 />
               </div>
             )}
 
             {/* STEP 3 (DL): ORDINI DI SERVIZIO E DISPOSIZIONI DL */}
             {tipoVerbale === 'DL' && (viewMode === 'all' || currentStep === 3) && (
-              <div className="bg-slate-950/60 border border-blue-500/30 rounded-xl p-4 space-y-2.5">
-                <label className="font-bold uppercase tracking-wider text-blue-400 text-xs flex items-center gap-1.5">
-                  <ScrollText className="w-4 h-4 text-blue-400" />
+              <div className="bg-slate-50 dark:bg-slate-950/60 border border-indigo-500/30 rounded-xl p-4 space-y-2.5">
+                <label className="font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 text-xs flex items-center gap-1.5">
+                  <ScrollText className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   Ordini di Servizio & Disposizioni della Direzione Lavori
                 </label>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Prescrizioni operative all'appaltatore, verifica tracciamenti, campionature materiali, conformità al progetto approvato e rispetto del cronoprogramma.
                 </p>
                 <textarea
@@ -2046,7 +2046,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   placeholder="Inserisci disposizioni operative della D.L., ordini di servizio, richiami agli elaborati contrattuali..."
                   value={ordiniServizio}
                   onChange={(e) => setOrdiniServizio(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3.5 text-sm text-slate-100 placeholder-slate-500 focus:border-blue-500 focus:outline-none leading-relaxed"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:border-indigo-500 focus:outline-none leading-relaxed"
                 />
               </div>
             )}
@@ -2058,10 +2058,10 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
               (tipoVerbale === 'RILIEVO' && currentStep === 3)
             ) && (
               <div className="space-y-3">
-              <div className="flex justify-between items-center">
+              <div className="flex justify-between items-center gap-2 flex-wrap">
                 <div>
-                  <label className="font-bold uppercase tracking-wider text-slate-300 text-xs flex items-center gap-1.5">
-                    <Camera className="w-4 h-4 text-amber-500" />
+                  <label className="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 text-xs flex items-center gap-1.5">
+                    <Camera className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     {tipoVerbale === 'RILIEVO' ? 'Rilievo fotografico' : 'Rilievi Visivi & Foto di Cantiere'}
                   </label>
                   <span className="text-xs text-slate-500">I nuovi rilievi compaiono in cima. Usa le frecce per riordinarli.</span>
@@ -2069,7 +2069,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                 <button
                   type="button"
                   onClick={addRilievo}
-                  className="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1 cursor-pointer bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/20 text-xs"
+                  className="text-blue-700 dark:text-blue-300 hover:bg-blue-600 hover:text-white font-semibold flex items-center gap-1 cursor-pointer bg-blue-600/12 px-3 py-1.5 rounded-lg border border-blue-600/25 text-xs transition"
                 >
                   <Plus className="w-3.5 h-3.5" /> + Aggiungi Rilievo
                 </button>
@@ -2094,15 +2094,15 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   onDrop={(e) => handleDrop(ril.id, e)}
                   className={`p-3.5 rounded-xl space-y-3 transition border ${
                     isDraggingThis 
-                      ? 'border-amber-500 bg-amber-500/10 ring-2 ring-amber-500/30' 
+                      ? 'border-blue-600 bg-blue-600/10 ring-2 ring-blue-600/30' 
                       : activeRilievoId === ril.id 
-                        ? 'border-slate-700 bg-slate-950/90' 
-                        : 'border-slate-800 bg-slate-950/70'
+                        ? 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/90' 
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70'
                   }`}
                 >
                   {isDraggingThis && (
-                    <div className="p-4 bg-amber-500/20 border-2 border-dashed border-amber-500 rounded-xl text-center text-amber-300 font-bold text-xs flex items-center justify-center gap-2 pointer-events-none animate-pulse">
-                      <UploadCloud className="w-5 h-5 text-amber-400" />
+                    <div className="p-4 bg-blue-600/15 border-2 border-dashed border-blue-600 rounded-xl text-center text-blue-700 dark:text-blue-300 font-bold text-xs flex items-center justify-center gap-2 pointer-events-none animate-pulse">
+                      <UploadCloud className="w-5 h-5" />
                       <span>Rilascia qui le immagini per allegarle al Rilievo #{index + 1}</span>
                     </div>
                   )}
@@ -2114,7 +2114,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         title="Sposta su"
                         disabled={index === 0}
                         onClick={() => moveRilievo(index, 'up')}
-                        className="p-1 rounded text-slate-400 hover:text-amber-400 hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
+                        className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowUp className="w-4 h-4" />
                       </button>
@@ -2123,15 +2123,15 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         title="Sposta giù"
                         disabled={index === rilievi.length - 1}
                         onClick={() => moveRilievo(index, 'down')}
-                        className="p-1 rounded text-slate-400 hover:text-amber-400 hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
+                        className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowDown className="w-4 h-4" />
                       </button>
-                      <span className="font-semibold text-slate-300 ml-1.5 text-xs">Rilievo #{index + 1}</span>
+                      <span className="font-semibold text-slate-700 dark:text-slate-300 ml-1.5 text-xs">Rilievo #{index + 1}</span>
                     </div>
 
                     {rilievi.length > 1 && (
-                      <button type="button" onClick={() => removeRilievo(ril.id)} className="text-slate-500 hover:text-rose-400 cursor-pointer p-1">
+                      <button type="button" onClick={() => removeRilievo(ril.id)} className="text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer p-1">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     )}
@@ -2140,8 +2140,8 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   {tipoVerbale === 'RILIEVO' ? (
                     <div className="space-y-2.5">
                       <div>
-                        <label className="text-[11px] font-semibold text-slate-400 mb-1 flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-amber-500" />
+                        <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1 flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-blue-600 dark:text-blue-400" />
                           Ambiente / Piano / Posizione
                         </label>
                         <input
@@ -2149,15 +2149,15 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                           value={ril.ambiente || ''}
                           onChange={(e) => updateRilievoAmbiente(ril.id, e.target.value)}
                           placeholder="Es. Piano Terra - Locale Tecnico, Prospetto Sud..."
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none"
+                          className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
                         />
                       </div>
 
                       {/* Tre campi misure opzionali */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <div>
-                          <label className="text-[11px] font-semibold text-emerald-400 mb-1 flex items-center gap-1">
-                            <Maximize2 className="w-3 h-3 text-emerald-400" />
+                          <label className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mb-1 flex items-center gap-1">
+                            <Maximize2 className="w-3 h-3" />
                             Misura 1 (opzionale)
                           </label>
                           <input
@@ -2165,12 +2165,12 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                             value={ril.misura_1 || ''}
                             onChange={(e) => updateRilievoMisura(ril.id, 'misura_1', e.target.value)}
                             placeholder="Es. L=3.50m o H=2.70m"
-                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:border-emerald-600 focus:outline-none"
                           />
                         </div>
                         <div>
-                          <label className="text-[11px] font-semibold text-emerald-400 mb-1 flex items-center gap-1">
-                            <Maximize2 className="w-3 h-3 text-emerald-400" />
+                          <label className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mb-1 flex items-center gap-1">
+                            <Maximize2 className="w-3 h-3" />
                             Misura 2 (opzionale)
                           </label>
                           <input
@@ -2178,12 +2178,12 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                             value={ril.misura_2 || ''}
                             onChange={(e) => updateRilievoMisura(ril.id, 'misura_2', e.target.value)}
                             placeholder="Es. Spessore=30cm"
-                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:border-emerald-600 focus:outline-none"
                           />
                         </div>
                         <div>
-                          <label className="text-[11px] font-semibold text-emerald-400 mb-1 flex items-center gap-1">
-                            <Maximize2 className="w-3 h-3 text-emerald-400" />
+                          <label className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mb-1 flex items-center gap-1">
+                            <Maximize2 className="w-3 h-3" />
                             Misura 3 (opzionale)
                           </label>
                           <input
@@ -2191,7 +2191,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                             value={ril.misura_3 || ''}
                             onChange={(e) => updateRilievoMisura(ril.id, 'misura_3', e.target.value)}
                             placeholder="Es. Quota +1.20m s.l.m."
-                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:border-emerald-600 focus:outline-none"
                           />
                         </div>
                       </div>
@@ -2199,8 +2199,8 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
-                        <label className="text-[11px] font-semibold text-slate-400 mb-1 flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-amber-500" />
+                        <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1 flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-blue-600 dark:text-blue-400" />
                           Ambiente / Piano / Posizione
                         </label>
                         <input
@@ -2208,12 +2208,12 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                           value={ril.ambiente || ''}
                           onChange={(e) => updateRilievoAmbiente(ril.id, e.target.value)}
                           placeholder="Es. Piano Terra - Locale Tecnico, Prospetto Sud..."
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none"
+                          className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] font-semibold text-slate-400 mb-1 flex items-center gap-1">
-                          <Maximize2 className="w-3 h-3 text-emerald-400" />
+                        <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1 flex items-center gap-1">
+                          <Maximize2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                           Quote / Misure / Note Tecniche
                         </label>
                         <input
@@ -2221,7 +2221,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                           value={ril.quote_note || ''}
                           onChange={(e) => updateRilievoQuote(ril.id, e.target.value)}
                           placeholder="Es. H=2.70m, spessore solaio 25cm..."
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none"
+                          className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
                         />
                       </div>
                     </div>
@@ -2237,12 +2237,12 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                     onDrop={(e) => handleDrop(ril.id, e)}
                     onChange={(e) => updateRilievoTesto(ril.id, e.target.value)}
                     placeholder={tipoVerbale === 'RILIEVO' ? "Note / descrizione del rilievo fotografico (opzionale)..." : "Descrivi l'osservazione o rilievo riscontrato (opzionale)..."}
-                    className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-sm sm:text-base leading-relaxed text-slate-100 focus:border-amber-500 focus:outline-none"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-sm sm:text-base leading-relaxed text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none"
                   />
 
                   <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                    <label className="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/50 rounded-lg text-slate-200 text-xs font-medium transition cursor-pointer">
-                      <Camera className="w-4 h-4 text-amber-400" />
+                    <label className="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-blue-600/50 rounded-lg text-slate-800 dark:text-slate-200 text-xs font-medium transition">
+                      <Camera className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                       <span>Aggiungi Foto</span>
                       <input
                         type="file"
@@ -2253,25 +2253,25 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       />
                     </label>
 
-                    <div className="inline-flex items-center gap-1.5 text-[11px] text-slate-400 bg-slate-900/60 border border-slate-800/80 px-2.5 py-1.5 rounded-lg">
-                      <ClipboardPaste className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <div className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 bg-white/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 px-2.5 py-1.5 rounded-lg">
+                      <ClipboardPaste className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                       <span>
-                        Trascina qui o premi <strong className="text-slate-200">Ctrl+V</strong> (es. copia da Google Foto)
+                        Trascina qui o premi <strong className="text-slate-800 dark:text-slate-200">Ctrl+V</strong> (es. copia da Google Foto)
                       </span>
                     </div>
 
                     {totalPhotos > 0 && (
-                      <span className="text-[11px] text-amber-400 font-semibold px-2 py-1 rounded bg-amber-500/10 border border-amber-500/20 ml-auto">
+                      <span className="text-[11px] text-amber-700 dark:text-amber-400 font-semibold px-2 py-1 rounded bg-amber-500/15 border border-amber-500/25 ml-auto">
                         {totalPhotos} {totalPhotos === 1 ? 'fotografia allegata' : 'fotografie allegate'}
                       </span>
                     )}
                   </div>
 
                   {((ril.foto_urls && ril.foto_urls.length > 0) || (filesPerRilievo[ril.id] && filesPerRilievo[ril.id].length > 0)) && (
-                    <div className="p-2.5 bg-slate-900/60 rounded-xl border border-slate-800/80 space-y-1.5">
+                    <div className="p-2.5 bg-white/80 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800/80 space-y-1.5">
                       <div className="flex flex-wrap gap-2.5">
                         {ril.foto_urls?.map((url, fIdx) => (
-                          <div key={fIdx} className="relative group w-20 h-20 rounded-xl overflow-hidden border border-slate-700 shadow">
+                          <div key={fIdx} className="relative group w-20 h-20 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow">
                             <img src={url} alt="Foto rilievo" className="w-full h-full object-cover" />
                             <button
                               type="button"
@@ -2305,10 +2305,10 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
               <div className="space-y-6">
                 {/* PRESCRIZIONI */}
                 <div className="space-y-3">
-                  <div className="flex justify-between items-center">
+                  <div className="flex justify-between items-center gap-2 flex-wrap">
                     <div>
-                      <label className="font-bold uppercase tracking-wider text-slate-300 text-xs flex items-center gap-1.5">
-                        <Building2 className="w-4 h-4 text-amber-500" />
+                      <label className="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 text-xs flex items-center gap-1.5">
+                        <Building2 className="w-4 h-4 text-amber-600 dark:text-amber-500" />
                         Misure Prescrittive & Adeguamenti Richiesti
                       </label>
                       <span className="text-xs text-slate-500">Le nuove prescrizioni compaiono in cima. Usa le frecce per riordinarle.</span>
@@ -2316,14 +2316,14 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                     <button
                       type="button"
                       onClick={addPrescrizione}
-                      className="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1 cursor-pointer bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/20 text-xs"
+                      className="text-amber-800 dark:text-amber-300 hover:bg-amber-600 hover:text-white font-semibold flex items-center gap-1 cursor-pointer bg-amber-500/15 px-3 py-1.5 rounded-lg border border-amber-500/30 text-xs transition"
                     >
                       <Plus className="w-3.5 h-3.5" /> + Aggiungi Prescrizione
                     </button>
                   </div>
 
                   {prescrizioni.map((p, idx) => (
-                    <div key={p.id} className="p-3.5 bg-slate-950/70 border border-amber-500/20 rounded-xl space-y-2.5">
+                    <div key={p.id} className="p-3.5 bg-slate-50 dark:bg-slate-950/70 border border-amber-500/30 rounded-xl space-y-2.5">
                       <div className="flex justify-between items-center">
                         <div className="flex items-center gap-1">
                           <button
@@ -2331,7 +2331,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                             title="Sposta su"
                             disabled={idx === 0}
                             onClick={() => movePrescrizione(idx, 'up')}
-                            className="p-1 rounded text-slate-400 hover:text-amber-400 hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
+                            className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
                           >
                             <ArrowUp className="w-4 h-4" />
                           </button>
@@ -2340,14 +2340,14 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                             title="Sposta giù"
                             disabled={idx === prescrizioni.length - 1}
                             onClick={() => movePrescrizione(idx, 'down')}
-                            className="p-1 rounded text-slate-400 hover:text-amber-400 hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
+                            className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
                           >
                             <ArrowDown className="w-4 h-4" />
                           </button>
-                          <span className="font-semibold text-amber-400 ml-1.5 text-xs">Prescrizione #{idx + 1}</span>
+                          <span className="font-semibold text-amber-700 dark:text-amber-400 ml-1.5 text-xs">Prescrizione #{idx + 1}</span>
                         </div>
 
-                        <button type="button" onClick={() => removePrescrizione(p.id)} className="text-slate-500 hover:text-rose-400 cursor-pointer p-1">
+                        <button type="button" onClick={() => removePrescrizione(p.id)} className="text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer p-1">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -2358,7 +2358,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                         placeholder="Disposizione prescrittiva..."
                         value={p.testo}
                         onChange={(e) => updatePrescrizione(p.id, 'testo', e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-900 dark:text-white"
                       />
 
                       <div className="grid grid-cols-2 gap-2.5">
@@ -2367,13 +2367,13 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                           placeholder="Impresa destinataria"
                           value={p.impresa_destinataria || ''}
                           onChange={(e) => updatePrescrizione(p.id, 'impresa_destinataria', e.target.value)}
-                          className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm text-slate-200"
+                          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-sm text-slate-800 dark:text-slate-200"
                         />
                         <input
                           type="date"
                           value={p.data_scadenza || ''}
                           onChange={(e) => updatePrescrizione(p.id, 'data_scadenza', e.target.value)}
-                          className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm text-slate-200"
+                          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-sm text-slate-800 dark:text-slate-200"
                         />
                       </div>
                     </div>
@@ -2382,21 +2382,23 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
 
                 {/* SOSPENSIONE LAVORI */}
                 <div className={`p-4 rounded-xl border ${
-                  sospensione ? 'bg-rose-950/40 border-rose-500 text-rose-200' : 'bg-slate-950/40 border-slate-800 text-slate-400'
+                  sospensione
+                    ? 'bg-rose-500/12 dark:bg-rose-950/40 border-rose-500 text-rose-900 dark:text-rose-200'
+                    : 'bg-slate-50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                 }`}>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-2.5">
-                      <AlertOctagon className={`w-5 h-5 ${sospensione ? 'text-rose-500' : 'text-slate-500'}`} />
+                      <AlertOctagon className={`w-5 h-5 ${sospensione ? 'text-rose-600 dark:text-rose-500' : 'text-slate-500'}`} />
                       <div>
-                        <h4 className="font-bold text-white text-sm">Disponi Sospensione Lavori (Art. 92 c.1 lett. f)</h4>
-                        <p className="text-xs text-slate-400">Solo per pericolo grave ed imminente</p>
+                        <h4 className="font-bold text-slate-900 dark:text-white text-sm">Disponi Sospensione Lavori (Art. 92 c.1 lett. f)</h4>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Solo per pericolo grave ed imminente</p>
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => setSospensione(!sospensione)}
-                      className={`px-3.5 py-2 rounded-lg font-bold text-xs cursor-pointer ${
-                        sospensione ? 'bg-rose-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      className={`px-3.5 py-2 rounded-lg font-bold text-xs cursor-pointer transition ${
+                        sospensione ? 'bg-rose-600 text-white shadow-md' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
                       }`}
                     >
                       {sospensione ? 'SOSPENSIONE ATTIVA' : 'Sospendi Lavori'}
@@ -2409,7 +2411,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                       placeholder="Motivazione del pericolo grave e imminente..."
                       value={motivoSospensione}
                       onChange={(e) => setMotivoSospensione(e.target.value)}
-                      className="w-full mt-3 bg-slate-950 border border-rose-500/40 rounded-xl p-3 text-sm text-white"
+                      className="w-full mt-3 bg-white dark:bg-slate-950 border border-rose-500/40 rounded-xl p-3 text-sm text-slate-900 dark:text-white"
                     />
                   )}
                 </div>
@@ -2417,12 +2419,12 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
             )}
 
             {/* Footer Azioni con Navigazione Wizard Precedente / Successivo / Salva */}
-            <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-3 sticky bottom-0 bg-slate-900 pb-1">
+            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 sticky bottom-0 bg-white dark:bg-slate-900 pb-1">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-3.5 py-2 text-xs sm:text-sm text-slate-400 hover:text-white cursor-pointer rounded-xl hover:bg-slate-800 transition"
+                  className="px-3.5 py-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                 >
                   Annulla
                 </button>
@@ -2434,7 +2436,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   <button
                     type="button"
                     onClick={() => setCurrentStep(prev => Math.max(1, prev - 1))}
-                    className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold rounded-xl border border-slate-700 flex items-center gap-1.5 cursor-pointer transition shadow-sm"
+                    className="px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 cursor-pointer transition shadow-xs"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span>Precedente</span>
@@ -2446,7 +2448,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   <button
                     type="button"
                     onClick={() => setCurrentStep(prev => Math.min(currentStepsList.length, prev + 1))}
-                    className="px-4 py-2 bg-slate-800 hover:bg-slate-700 hover:border-amber-500/50 text-amber-400 text-xs sm:text-sm font-bold rounded-xl border border-slate-700 flex items-center gap-1.5 cursor-pointer transition shadow-sm"
+                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 hover:border-blue-600/50 text-blue-700 dark:text-blue-300 text-xs sm:text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 cursor-pointer transition shadow-xs"
                   >
                     <span>Passo Successivo</span>
                     <ChevronRight className="w-4 h-4" />
@@ -2457,7 +2459,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl transition disabled:opacity-50 flex items-center gap-2 cursor-pointer shadow-lg shadow-amber-500/20 text-xs sm:text-sm"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition disabled:opacity-50 flex items-center gap-2 cursor-pointer shadow-md text-xs sm:text-sm"
                 >
                   {loading ? (
                     <>
@@ -2475,29 +2477,29 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
 
           {/* Modal Conflitto Impresa */}
           {conflittoImpresa && (
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-              <div className="bg-slate-900 border border-amber-500/50 rounded-2xl p-5 max-w-md w-full space-y-4 shadow-2xl animate-in fade-in zoom-in-95">
-                <div className="flex items-center gap-2.5 text-amber-400 border-b border-slate-800 pb-3">
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+              <div className="bg-white dark:bg-slate-900 border border-amber-500/50 rounded-2xl p-5 max-w-md w-full space-y-4 shadow-2xl animate-in fade-in zoom-in-95">
+                <div className="flex items-center gap-2.5 text-amber-600 dark:text-amber-400 border-b border-slate-200 dark:border-slate-800 pb-3">
                   <AlertTriangle className="w-5 h-5 shrink-0" />
-                  <h3 className="font-bold text-sm text-white">Soggetto già presente in archivio!</h3>
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-white">Soggetto già presente in archivio!</h3>
                 </div>
 
-                <p className="text-slate-300 text-xs leading-relaxed">
-                  Il soggetto <strong className="text-amber-400">"{conflittoImpresa.nomeDigitato}"</strong> è già stato registrato in precedenza.
+                <p className="text-slate-700 dark:text-slate-300 text-xs leading-relaxed">
+                  Il soggetto <strong className="text-amber-700 dark:text-amber-400">"{conflittoImpresa.nomeDigitato}"</strong> è già stato registrato in precedenza.
                 </p>
 
-                <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1 text-xs">
+                <div className="bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1 text-xs">
                   <span className="text-slate-500 text-[10px] uppercase font-bold block">Scheda Registrata:</span>
-                  <p className="text-white font-semibold">{conflittoImpresa.impresaEsistente.ragione_sociale}</p>
-                  <p className="text-slate-400">Tipo: {conflittoImpresa.impresaEsistente.tipo === 'lavoratore_autonomo' ? 'Lavoratore Autonomo' : 'Impresa'}</p>
-                  <p className="text-slate-400">P.IVA: {conflittoImpresa.impresaEsistente.p_iva || 'Non indicata'}</p>
+                  <p className="text-slate-900 dark:text-white font-semibold">{conflittoImpresa.impresaEsistente.ragione_sociale}</p>
+                  <p className="text-slate-600 dark:text-slate-400">Tipo: {conflittoImpresa.impresaEsistente.tipo === 'lavoratore_autonomo' ? 'Lavoratore Autonomo' : 'Impresa'}</p>
+                  <p className="text-slate-600 dark:text-slate-400">P.IVA: {conflittoImpresa.impresaEsistente.p_iva || 'Non indicata'}</p>
                 </div>
 
                 <div className="space-y-2 pt-1">
                   <button
                     type="button"
                     onClick={handleUsaEsistente}
-                    className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-xs transition cursor-pointer shadow-md"
+                    className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition cursor-pointer shadow-md"
                   >
                     <Check className="w-4 h-4 stroke-[3]" />
                     <span>Usa questo soggetto esistente (Consigliato)</span>
@@ -2506,7 +2508,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   <button
                     type="button"
                     onClick={handleCreaOmonimaComunque}
-                    className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl text-xs transition cursor-pointer border border-slate-700"
+                    className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold rounded-xl text-xs transition cursor-pointer border border-slate-200 dark:border-slate-700"
                   >
                     <span>Crea comunque (Soggetto diverso con stesso nome)</span>
                   </button>
@@ -2514,7 +2516,7 @@ export const ModalSopralluogo: React.FC<ModalSopralluogoProps> = ({
                   <button
                     type="button"
                     onClick={() => setConflittoImpresa(null)}
-                    className="w-full py-1 text-slate-500 hover:text-slate-300 text-[11px] text-center cursor-pointer"
+                    className="w-full py-1 text-slate-500 hover:text-slate-800 dark:hover:text-slate-300 text-[11px] text-center cursor-pointer"
                   >
                     Annulla
                   </button>

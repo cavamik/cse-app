@@ -18,6 +18,7 @@ import {
   extractStoragePath,
   OFFLINE_KEYS 
 } from './lib/offlineStore';
+import { SS_REOPEN_COOLORS_KEY } from './lib/themePalettes';
 
 export const App: React.FC = () => {
   // Tab attiva
@@ -32,7 +33,13 @@ export const App: React.FC = () => {
   const [isModalCantiereOpen, setIsModalCantiereOpen] = useState<boolean>(false);
   const [cantiereToEdit, setCantiereToEdit] = useState<Cantiere | null>(null);
   const [isModalSopralluogoOpen, setIsModalSopralluogoOpen] = useState<boolean>(false);
-  const [isSettingsModalOpen, setIsSettingsModalOpen] = useState<boolean>(false);
+  const [isSettingsModalOpen, setIsSettingsModalOpen] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem(SS_REOPEN_COOLORS_KEY) === 'settings_aspetto';
+    } catch {
+      return false;
+    }
+  });
   const [studioInfo, setStudioInfo] = useState<{ studio?: string; professionista?: string }>({});
 
   const [sopralluogoToEdit, setSopralluogoToEdit] = useState<Sopralluogo | null>(null);
@@ -469,7 +476,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
+    <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white transition-colors duration-200">
       <Navbar
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -598,7 +605,7 @@ export const App: React.FC = () => {
         onSuccess={fetchData}
       />
 
-      <footer className="border-t border-slate-900 bg-slate-950/80 py-4 text-center text-xs text-slate-400 mt-12 print:hidden">
+      <footer className="border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 py-4 text-center text-xs text-slate-500 dark:text-slate-400 mt-12 print:hidden">
         CantierHub &bull; {studioInfo.professionista || studioInfo.studio || 'Studio Tecnico Professionale'} &bull; Hub di Gestione Cantiere (CSE &bull; DL &bull; Rilievi) &bull; Offline-First Engine
       </footer>
     </div>

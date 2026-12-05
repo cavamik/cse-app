@@ -131,35 +131,35 @@ export const ModalCantiere: React.FC<ModalCantiereProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl my-auto text-xs">
-        <div className="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-800/40">
-          <div className="flex items-center gap-2 text-amber-500">
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 overflow-y-auto">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl my-auto text-xs">
+        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/80 dark:bg-slate-800/40">
+          <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
             {cantiereToEdit ? <Edit3 className="w-5 h-5" /> : <Building2 className="w-5 h-5" />}
-            <h3 className="font-bold text-sm text-white">
+            <h3 className="font-bold text-sm text-slate-900 dark:text-white">
               {cantiereToEdit ? `Modifica Cantiere (${cantiereToEdit.nome})` : 'Anagrafica Nuovo Cantiere (D.Lgs. 81/08)'}
             </h3>
           </div>
-          <button type="button" onClick={onClose} className="text-slate-400 hover:text-white">
+          <button type="button" onClick={onClose} className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 space-y-3.5">
           <div>
-            <label className="block font-semibold text-slate-300 mb-1">Denominazione Cantiere *</label>
+            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Denominazione Cantiere *</label>
             <input
               type="text"
               required
               placeholder="es. Ristrutturazione Scuola Manzoni"
               value={denominazione}
               onChange={(e) => setDenominazione(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white focus:outline-none focus:border-amber-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
             />
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-300 mb-1 flex items-center justify-between">
+            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center justify-between">
               <span>Sigla / Nome Breve (per archivio e verbali)</span>
               <span className="text-[10px] text-slate-500 font-normal">Opzionale</span>
             </label>
@@ -168,7 +168,7 @@ export const ModalCantiere: React.FC<ModalCantiereProps> = ({
               placeholder="es. Betulle (senza spazi, max 15 caratteri)"
               value={sigla}
               onChange={(e) => setSigla(e.target.value.replace(/\s+/g, '_'))}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white font-mono focus:outline-none focus:border-amber-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-blue-600"
             />
             <span className="text-[10px] text-slate-500 mt-0.5 block">
               Utilizzata per cartelle e file (es. 20261128_{sigla || 'Cantiere'}_Verbale_CSE.pdf)
@@ -176,75 +176,75 @@ export const ModalCantiere: React.FC<ModalCantiereProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-300 mb-1">Indirizzo Cantiere</label>
+            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Indirizzo Cantiere</label>
             <input
               type="text"
               placeholder="es. Via Roma 12, Milano"
               value={indirizzo}
               onChange={(e) => setIndirizzo(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white focus:outline-none focus:border-amber-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
             />
           </div>
 
           {/* FIGURE DI CANTIERE MEMORIZZATE NELL'ARCHIVIO CANTIERE */}
-          <div className="p-3 bg-slate-950/60 border border-slate-800 rounded-xl space-y-2.5">
-            <span className="font-bold text-slate-300 uppercase tracking-wider block text-[11px] flex items-center gap-1.5">
-              <UserCheck className="w-3.5 h-3.5 text-amber-400" />
+          <div className="p-3 bg-slate-50/90 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2.5">
+            <span className="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider block text-[11px] flex items-center gap-1.5">
+              <UserCheck className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
               Figure di Riferimento del Cantiere
             </span>
 
             <div>
-              <label className="block text-slate-400 mb-0.5">Committente / Stazione Appaltante</label>
+              <label className="block text-slate-600 dark:text-slate-400 mb-0.5">Committente / Stazione Appaltante</label>
               <input
                 type="text"
                 placeholder="es. Immobiliare Futura S.p.A. o Mario Rossi"
                 value={committente}
                 onChange={(e) => setCommittente(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-800 rounded p-1.5 text-white"
+                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded p-1.5 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-slate-400 mb-0.5">Direttore Lavori (DL)</label>
+                <label className="block text-slate-600 dark:text-slate-400 mb-0.5">Direttore Lavori (DL)</label>
                 <input
                   type="text"
                   placeholder="Nome e cognome DL"
                   value={direttoreLavori}
                   onChange={(e) => setDirettoreLavori(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded p-1.5 text-white"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded p-1.5 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-0.5">Progettista</label>
+                <label className="block text-slate-600 dark:text-slate-400 mb-0.5">Progettista</label>
                 <input
                   type="text"
                   placeholder="Nome e cognome Progettista"
                   value={progettista}
                   onChange={(e) => setProgettista(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded p-1.5 text-white"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded p-1.5 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-slate-400 mb-0.5">Coordinatore Sicurezza (CSE)</label>
+              <label className="block text-slate-600 dark:text-slate-400 mb-0.5">Coordinatore Sicurezza (CSE)</label>
               <input
                 type="text"
                 value={cse}
                 onChange={(e) => setCse(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-800 rounded p-1.5 text-amber-400 font-medium"
+                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded p-1.5 text-amber-700 dark:text-amber-400 font-semibold focus:outline-none focus:border-blue-600"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-300 mb-1">Stato Operativo</label>
+            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Stato Operativo</label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as StatoCantiere)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white focus:outline-none focus:border-amber-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
             >
               <option value="in_corso">In Corso (Attivo)</option>
               <option value="sospeso">Sospeso</option>
@@ -252,14 +252,14 @@ export const ModalCantiere: React.FC<ModalCantiereProps> = ({
             </select>
           </div>
 
-          <div className="pt-3 border-t border-slate-800 flex justify-end gap-2">
-            <button type="button" onClick={onClose} className="px-3 py-1.5 text-slate-400 hover:text-white">
+          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+            <button type="button" onClick={onClose} className="px-3 py-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
               Annulla
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg transition flex items-center gap-1.5"
+              className="px-4 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition flex items-center gap-1.5 cursor-pointer"
             >
               {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : cantiereToEdit ? <Edit3 className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
               <span>{cantiereToEdit ? 'Aggiorna Cantiere' : 'Salva Cantiere'}</span>

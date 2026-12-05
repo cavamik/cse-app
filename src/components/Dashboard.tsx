@@ -1,13 +1,13 @@
 import React from 'react';
-import { 
-  Building2, 
-  Plus, 
-  MapPin, 
-  UserCheck, 
-  ArrowRight, 
+import {
+  Building2,
+  Plus,
+  MapPin,
+  UserCheck,
+  ArrowRight,
   FolderOpen,
   CalendarClock,
-  Edit3
+  Edit3,
 } from 'lucide-react';
 import type { Cantiere, DashboardStats, Sopralluogo } from '../types';
 
@@ -40,9 +40,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
     });
 
     const timestamp = new Date(`${latest.data}T${latest.ora || '00:00'}`).getTime();
-    return { 
-      timestamp, 
-      label: `Ultimo controllo: ${latest.data}${latest.ora ? ` ore ${latest.ora}` : ''}` 
+    return {
+      timestamp,
+      label: `Ultimo controllo: ${latest.data}${latest.ora ? ` ore ${latest.ora}` : ''}`,
     };
   };
 
@@ -58,16 +58,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
   return (
     <div className="space-y-6 pb-12">
       {/* Header Vista */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
-            <Building2 className="w-8 h-8 text-amber-500" />
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight flex flex-wrap items-center gap-3">
+            <Building2 className="w-8 h-8 text-blue-600 dark:text-blue-400" />
             <span>Cantieri Attivi</span>
-            <span className="text-sm font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="text-sm font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
               {cantieriAttiviOrdinati.length} in lavorazione
             </span>
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Ordinati automaticamente per data dell'ultimo sopralluogo effettuato
           </p>
         </div>
@@ -75,7 +75,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <button
           type="button"
           onClick={onNewCantiere}
-          className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-lg shadow-amber-500/20 transition cursor-pointer"
+          className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-md transition cursor-pointer"
         >
           <Plus className="w-4 h-4 stroke-[2.5]" />
           <span>Nuovo Cantiere</span>
@@ -84,16 +84,18 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
       {/* Elenco Cantieri Attivi */}
       {cantieriAttiviOrdinati.length === 0 ? (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-12 text-center space-y-3">
-          <Building2 className="w-12 h-12 text-slate-600 mx-auto" />
-          <h3 className="text-base font-semibold text-slate-200">Nessun cantiere attivo al momento</h3>
-          <p className="text-xs text-slate-400 max-w-sm mx-auto">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center space-y-3 shadow-xs">
+          <Building2 className="w-12 h-12 text-slate-400 dark:text-slate-600 mx-auto" />
+          <h3 className="text-base font-semibold text-slate-900 dark:text-slate-200">
+            Nessun cantiere attivo al momento
+          </h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
             Crea un nuovo cantiere con lo stato "In Corso" per iniziare a registrare i sopralluoghi.
           </p>
           <button
             type="button"
             onClick={onNewCantiere}
-            className="mt-2 px-4 py-2 bg-amber-500 text-slate-950 font-bold text-xs rounded-lg hover:bg-amber-400 transition cursor-pointer"
+            className="mt-2 px-4 py-2 bg-blue-600 text-white font-bold text-xs rounded-lg hover:bg-blue-500 transition cursor-pointer"
           >
             Crea Primo Cantiere
           </button>
@@ -106,16 +108,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
             return (
               <div
                 key={cantiere.id}
-                className="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition flex flex-col justify-between space-y-4 shadow-sm"
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 hover:border-blue-600/40 dark:hover:border-slate-700 transition flex flex-col justify-between space-y-4 shadow-sm"
               >
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex justify-between items-start gap-2">
                     <div>
-                      <h3 className="text-base font-bold text-white hover:text-amber-400 transition">
+                      <h3 className="text-base font-bold text-slate-900 dark:text-white transition">
                         {cantiere.nome}
                       </h3>
                       {cantiere.sigla && (
-                        <span className="inline-block text-[10px] font-mono text-amber-400 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded mt-1 font-semibold">
+                        <span className="inline-block text-[10px] font-mono text-amber-700 dark:text-amber-300 bg-amber-500/15 border border-amber-500/25 px-1.5 py-0.5 rounded mt-1 font-semibold">
                           Sigla: {cantiere.sigla}
                         </span>
                       )}
@@ -126,32 +128,37 @@ export const Dashboard: React.FC<DashboardProps> = ({
                           type="button"
                           onClick={() => onEditCantiere(cantiere)}
                           title="Modifica anagrafica cantiere e sigla"
-                          className="p-1 hover:bg-slate-800 text-slate-400 hover:text-amber-400 rounded cursor-pointer transition"
+                          className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 rounded-lg cursor-pointer transition"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
                       )}
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5" />
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 mr-1.5" />
                         In Corso
                       </span>
                     </div>
                   </div>
 
                   {/* Badge data ultimo sopralluogo */}
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-400/90 bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800">
-                    <CalendarClock className="w-3.5 h-3.5 text-amber-400" />
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                    <CalendarClock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                     <span>{lastInspection.label}</span>
                   </div>
 
-                  <div className="space-y-1 text-xs text-slate-400 pt-1">
+                  <div className="space-y-1 text-xs text-slate-600 dark:text-slate-400 pt-1">
                     <p className="flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                       <span className="truncate">{cantiere.indirizzo || 'Indirizzo non specificato'}</span>
                     </p>
                     <p className="flex items-center gap-1.5">
                       <UserCheck className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                      <span>Committente: <strong className="text-slate-300 font-medium">{cantiere.committente || 'N.D.'}</strong></span>
+                      <span>
+                        Committente:{' '}
+                        <strong className="text-slate-800 dark:text-slate-200 font-semibold">
+                          {cantiere.committente || 'N.D.'}
+                        </strong>
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -160,9 +167,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectCantiere(cantiere.id)}
-                  className="w-full inline-flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-amber-500 text-slate-200 hover:text-slate-950 text-xs font-bold transition border border-slate-800 hover:border-amber-500 cursor-pointer group"
+                  className="w-full inline-flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-blue-600 text-slate-800 dark:text-slate-200 hover:text-white text-xs font-bold transition border border-slate-200 dark:border-slate-800 hover:border-blue-600 cursor-pointer group"
                 >
-                  <FolderOpen className="w-4 h-4 text-amber-400 group-hover:text-slate-950" />
+                  <FolderOpen className="w-4 h-4 text-blue-600 dark:text-blue-400 group-hover:text-white" />
                   <span>Apri Cartella Sopralluoghi</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
