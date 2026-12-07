@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  HardHat,
   Building2,
   ClipboardCheck,
   Users,
@@ -49,20 +48,23 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer select-none min-w-0"
             onClick={() => onSelectTab('cantieri')}
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600/12 dark:bg-blue-500/15 border border-blue-600/25 dark:border-blue-400/30 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-inner shrink-0">
-              <HardHat className="w-5 h-5 sm:w-6 sm:h-6" />
-            </div>
+            <img
+              src="/app-icon.svg"
+              alt="CantierHub"
+              className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl shadow-xs ring-1 ring-black/10 dark:ring-white/10 shrink-0 bg-[#ffffff]"
+            />
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
-                <span className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight truncate">
-                  CantierHub
+                <span className="text-lg sm:text-xl font-extrabold tracking-tight truncate leading-none">
+                  <span className="text-[#13314A] dark:text-white">cantier</span>
+                  <span className="text-[#E66E22]">HUB</span>
                 </span>
                 <span className="hidden sm:inline-block text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
                   Hub Multi-Ruolo
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-                CSE • Direzione Lavori • Rilievi
+              <p className="text-[11px] font-semibold tracking-wider text-slate-500 dark:text-slate-400 hidden sm:block mt-0.5">
+                DL • CSE • RILIEVI
               </p>
             </div>
           </div>

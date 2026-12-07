@@ -1,0 +1,23 @@
+{
+  "name": "CantierHub - Hub di Cantiere Multi-Ruolo",
+  "short_name": "CantierHub",
+  "description": "Gestione verbali di cantiere multi-ruolo: Direzione Lavori, CSE (D.Lgs. 81/08) e Rilievi fotografici.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#13314A",
+  "icons": [
+    {
+      "src": "/app-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
