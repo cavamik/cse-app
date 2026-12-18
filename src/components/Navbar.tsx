@@ -49,9 +49,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onSelectTab('cantieri')}
           >
             <img
-              src="/app-icon.svg"
+              src="/cantierhub-app-icon.svg"
               alt="CantierHub"
-              className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl shadow-xs ring-1 ring-black/10 dark:ring-white/10 shrink-0 bg-[#ffffff]"
+              className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl shadow-xs ring-1 ring-black/15 dark:ring-white/15 shrink-0 bg-[#0D2235]"
             />
             <div className="min-w-0">
               <div className="flex items-center space-x-2">

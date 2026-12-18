@@ -1,11 +1,13 @@
-const CACHE_NAME = 'cantierhub-shell-v1';
+const CACHE_NAME = 'cantierhub-shell-v2';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/app-icon.svg',
-  '/app-icon-192x192.png',
-  '/app-icon-512x512.png',
+  '/cantierhub-app-icon.svg',
+  '/cantierhub-icon-192.png',
+  '/cantierhub-icon-512.png',
+  '/cantierhub-icon-maskable-192.png',
+  '/cantierhub-icon-maskable-512.png',
   '/apple-touch-icon.png',
 ];
 
