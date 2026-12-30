@@ -8,6 +8,7 @@ import {
   RefreshCw,
   CloudUpload,
   Settings,
+  LogOut,
 } from 'lucide-react';
 import type { NavTab } from '../types';
 
@@ -20,6 +21,8 @@ interface NavbarProps {
   isSyncing?: boolean;
   onSync?: () => void;
   onOpenSettings?: () => void;
+  userEmail?: string;
+  onSignOut?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -31,6 +34,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   isSyncing = false,
   onSync,
   onOpenSettings,
+  userEmail,
+  onSignOut,
 }) => {
   // 3 schede principali sempre accessibili a 1 tocco (sia su PC che su Mobile)
   const navItems: { id: NavTab; label: string; shortLabel: string; icon: React.ReactNode }[] = [
@@ -159,6 +164,29 @@ export const Navbar: React.FC<NavbarProps> = ({
                 title="Impostazioni Studio, Aspetto & Colori, Loghi e Cloud"
               >
                 <Settings className="w-4 h-4" />
+              </button>
+            )}
+
+            {/* Email utente connesso (solo desktop ampio) */}
+            {userEmail && (
+              <div
+                className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300"
+                title={userEmail}
+              >
+                <span className="font-mono max-w-[140px] truncate">{userEmail}</span>
+              </div>
+            )}
+
+            {/* Pulsante Esci / Logout */}
+            {onSignOut && (
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="flex items-center justify-center gap-1.5 p-2 sm:px-2.5 sm:py-1.5 rounded-lg text-xs font-semibold bg-slate-50 dark:bg-slate-800/80 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-slate-700 dark:text-slate-200 hover:text-rose-700 dark:hover:text-rose-300 border border-slate-200 dark:border-slate-700 hover:border-rose-300 dark:hover:border-rose-800/60 transition cursor-pointer shrink-0"
+                title="Esci dall'applicazione"
+              >
+                <LogOut className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <span className="hidden sm:inline">Esci</span>
               </button>
             )}
           </div>

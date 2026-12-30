@@ -7,6 +7,8 @@ import { SopralluoghiView } from './components/SopralluoghiView';
 import { ImpreseView } from './components/ImpreseView';
 import { VerbalePdfModal } from './components/VerbalePdfModal';
 import { ModalImpostazioniStudio } from './components/ModalImpostazioniStudio';
+import { LoginPage } from './components/auth/LoginPage';
+import { useAuth } from './context/AuthContext';
 import type { Cantiere, Sopralluogo, Impresa, DashboardStats, NavTab, PendingSopralluogo, TipoVerbale } from './types';
 import { supabase } from './lib/supabaseClient';
 import { 
@@ -21,6 +23,8 @@ import {
 import { SS_REOPEN_COOLORS_KEY } from './lib/themePalettes';
 
 export const App: React.FC = () => {
+  const { session, user, loading: authLoading, isPasswordRecovery, signOut } = useAuth();
+
   // Tab attiva
   const [activeTab, setActiveTab] = useState<NavTab>('cantieri');
   const [isConnected, setIsConnected] = useState<boolean>(false);
@@ -356,8 +360,10 @@ export const App: React.FC = () => {
     fetchDataRef.current = fetchData;
   }, [fetchData]);
 
-  // Listener eventi di rete window 'online' e 'offline'
+  // Listener eventi di rete window 'online' e 'offline' (solo con sessione autenticata)
   useEffect(() => {
+    if (!session) return;
+
     fetchData();
 
     const handleOnline = () => {
@@ -377,7 +383,23 @@ export const App: React.FC = () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, [fetchData]);
+  }, [session, fetchData]);
+
+  const handleLogout = async () => {
+    setIsModalCantiereOpen(false);
+    setCantiereToEdit(null);
+    setIsModalSopralluogoOpen(false);
+    setSopralluogoToEdit(null);
+    setSopralluogoForPdf(null);
+    setIsSettingsModalOpen(false);
+    setSelectedCantiereId(null);
+    setActiveTab('cantieri');
+    setCantieri([]);
+    setSopralluoghi([]);
+    setImprese([]);
+    setIsConnected(false);
+    await signOut();
+  };
 
   const handleDeleteSopralluogo = async (id: string) => {
     if (!window.confirm('Eliminare questo verbale di sopralluogo e tutte le relative fotografie?')) return;
@@ -475,6 +497,37 @@ export const App: React.FC = () => {
     setIsModalSopralluogoOpen(true);
   };
 
+  // 1. Schermata di caricamento verifica sessione
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-100">
+        <div className="flex flex-col items-center gap-4 p-8 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur shadow-2xl">
+          <img
+            src="/cantierhub-app-icon.svg"
+            alt="CantierHub"
+            className="w-14 h-14 rounded-2xl shadow-lg animate-pulse bg-[#0D2235]"
+          />
+          <div className="text-center">
+            <p className="text-sm font-bold tracking-wide text-slate-100">
+              cantier<span className="text-[#E66E22]">HUB</span>
+            </p>
+            <p className="text-xs text-slate-400 mt-0.5">Verifica sessione di sicurezza…</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 2. Schermata di impostazione nuova password (da link email Supabase)
+  if (isPasswordRecovery) {
+    return <LoginPage recoveryMode />;
+  }
+
+  // 3. Schermata di login
+  if (!session) {
+    return <LoginPage />;
+  }
+
   return (
     <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white transition-colors duration-200">
       <Navbar
@@ -489,6 +542,8 @@ export const App: React.FC = () => {
         isSyncing={isSyncing}
         onSync={triggerSync}
         onOpenSettings={() => setIsSettingsModalOpen(true)}
+        userEmail={user?.email}
+        onSignOut={handleLogout}
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
